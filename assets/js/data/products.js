@@ -1,5 +1,5 @@
 /*
- * Vastrika Waves catalog.
+ * Vastrika Weaves catalog.
  * Edit this list to add, remove or re-price sarees. `weave` must match one of the
  * filter chips in index.html (Banarasi, Kanjivaram, Organza, Linen, Chanderi).
  * Images: drop a file named exactly like the `image` path into assets/img/products/.

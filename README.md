@@ -1,6 +1,6 @@
-# Vastrika Waves — Storefront
+# Vastrika Weaves — Storefront
 
-A multi-page static storefront for Vastrika Waves (curated Indian sarees). No build step.
+A multi-page static storefront for Vastrika Weaves (curated Indian sarees). No build step.
 Brand colours, fonts and type scale are unchanged from the original design (`assets/js/config/tailwind.config.js`).
 
 ## Run it
@@ -15,7 +15,7 @@ Tailwind and Google Fonts load from their CDNs, so you need an internet connecti
 
 ## Structure
 ```
-vastrika-waves/
+vastrika-weaves/
 ├── index.html                    Home (hero, occasions, curated edit, story, reviews, care)
 ├── 404.html                      Not-found page
 ├── pages/

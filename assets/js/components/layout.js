@@ -25,7 +25,7 @@
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
           </button>
           <a href="${url('index.html')}" class="flex shrink-0 items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
-            <img src="${url('assets/img/logo-192.png')}" alt="Vastrika Waves emblem" class="h-10 w-10 lg:h-12 lg:w-12 shrink-0 rounded-full object-cover border border-brand-gold">
+            <img src="${url('assets/img/logo-192.png')}" alt="Vastrika Weaves emblem" class="h-10 w-10 lg:h-12 lg:w-12 shrink-0 rounded-full object-cover border border-brand-gold">
             <div class="flex flex-col">
               <span class="font-headline text-title-md lg:text-title-lg font-semibold text-light-primary leading-tight whitespace-nowrap">${SITE.name}</span>
               <span class="hidden sm:block font-label text-label-sm text-light-secondary tracking-wider uppercase whitespace-nowrap">${SITE.tagline}</span>
@@ -79,7 +79,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
           <div class="col-span-2 lg:col-span-4 flex flex-col gap-gutter-md">
             <div class="flex items-center gap-gutter-sm">
-              <img src="${url('assets/img/logo-192.png')}" alt="Vastrika Waves emblem" class="h-12 w-12 rounded-full object-cover border border-brand-gold">
+              <img src="${url('assets/img/logo-192.png')}" alt="Vastrika Weaves emblem" class="h-12 w-12 rounded-full object-cover border border-brand-gold">
               <div class="flex flex-col">
                 <span class="font-headline text-title-lg text-light-primary">${SITE.name}</span>
                 <span class="font-label text-label-sm text-light-secondary">${SITE.motto}</span>
@@ -292,7 +292,7 @@
       list.push({ email, status: 'active', at: new Date().toISOString() });
       VW.store.set('vw-newsletter', list);
       e.target.reset();
-      VW.toast('Thank you for subscribing to Vastrika Waves.');
+      VW.toast('Thank you for subscribing to Vastrika Weaves.');
     });
 
     // Fill [data-site="contact.phone"] etc. from assets/js/data/site.js (bracketed values show as placeholders)

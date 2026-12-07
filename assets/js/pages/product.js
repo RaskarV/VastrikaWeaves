@@ -11,13 +11,13 @@
     let robots = document.head.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
     robots.content = 'noindex, follow';
-    document.title = 'Saree not found — Vastrika Waves';
+    document.title = 'Saree not found — Vastrika Weaves';
     root.innerHTML = `<div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center">
       <p class="font-title text-title-md text-light-on-surface mb-gutter-sm">We couldn't find that saree.</p>
       <a href="${url('pages/shop.html')}" class="inline-flex rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary"><span class="font-label text-label-md">Browse all sarees</span></a></div>`;
     return;
   }
-  document.title = `${s.name} — ${s.weave} Saree | Vastrika Waves`;
+  document.title = `${s.name} — ${s.weave} Saree | Vastrika Weaves`;
 
   // ---------- SEO: per-saree description, canonical, Open Graph, Twitter and Product JSON-LD ----------
   (function seo() {
@@ -25,7 +25,7 @@
     const abs = p => (/^https?:/.test(p) ? p : base + '/' + String(p).replace(/^(\.\.\/|\.\/|\/)+/, ''));
     const pageUrl = `${base}/pages/product.html?id=${encodeURIComponent(s.id)}`;
     const clip = (t, n) => (t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
-    const title = `${s.name} — ${s.weave} Saree | Vastrika Waves`;
+    const title = `${s.name} — ${s.weave} Saree | Vastrika Weaves`;
     const desc = clip(`${s.weave} saree: ${s.name} — ${s.subtitle}. ${s.description}`, 158);
     const image = abs(VW.imgSrc(s));
     const put = (sel, make, attr, val) => {
@@ -52,7 +52,7 @@
       image: images,
       sku: s.id,
       category: `${s.weave} saree`,
-      brand: { '@type': 'Brand', name: 'Vastrika Waves' },
+      brand: { '@type': 'Brand', name: 'Vastrika Weaves' },
       offers: {
         '@type': 'Offer',
         url: pageUrl,
@@ -60,7 +60,7 @@
         price: String(s.price),
         itemCondition: 'https://schema.org/NewCondition',
         availability: VW.inStock(s) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-        seller: { '@type': 'Organization', name: 'Vastrika Waves' },
+        seller: { '@type': 'Organization', name: 'Vastrika Weaves' },
       },
     };
     const crumbs = {

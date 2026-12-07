@@ -1,4 +1,4 @@
-/* Tailwind theme for Vastrika Waves (design tokens taken from the reference design). */
+/* Tailwind theme for Vastrika Weaves (design tokens taken from the reference design). */
 tailwind.config = {
   theme: {
     extend: {

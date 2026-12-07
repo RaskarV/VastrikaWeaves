@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Vastrika Waves - small SEO helper (no dependencies).
+Vastrika Weaves - small SEO helper (no dependencies).
 
   py tools/site_tools.py domain https://www.yourdomain.com   set the live domain everywhere
   py tools/site_tools.py ga G-ABC123XYZ9                      set the Google Analytics 4 measurement ID

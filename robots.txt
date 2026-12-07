@@ -1,4 +1,4 @@
-# Vastrika Waves - crawl rules
+# Vastrika Weaves - crawl rules
 # Replace the domain by running:  py tools/site_tools.py domain https://www.yourdomain.com
 
 # --- Search engines and everyone else -------------------------------------
@@ -43,4 +43,4 @@ User-agent: CCBot
 User-agent: Bytespider
 Disallow: /
 
-Sitemap: https://www.vastrikawaves.com/sitemap.xml
+Sitemap: https://www.vastrikaweaves.com/sitemap.xml

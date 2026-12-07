@@ -150,7 +150,7 @@
       <rect width="400" height="500" fill="${bg}"/><rect width="400" height="500" fill="url(#p)"/>
       <rect x="0" y="430" width="400" height="10" fill="${fg}" fill-opacity=".55"/>
       <rect x="0" y="446" width="400" height="3" fill="${fg}" fill-opacity=".55"/>
-      <text x="200" y="228" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="${fg}">Vastrika Waves</text>
+      <text x="200" y="228" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="${fg}">Vastrika Weaves</text>
       <text x="200" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="${fg}" fill-opacity=".9">${text}</text>
       <text x="200" y="290" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="2" fill="${fg}" fill-opacity=".6">PHOTO PLACEHOLDER</text>
     </svg>`;

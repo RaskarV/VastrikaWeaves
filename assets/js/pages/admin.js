@@ -1,4 +1,4 @@
-/* Vastrika Waves — Admin panel (pages/admin.html).
+/* Vastrika Weaves — Admin panel (pages/admin.html).
  * Dashboard, Orders, Products, Coupons, Inquiries, Subscribers, Abandoned Carts, Customers.
  *
  * Everything is read from / written to the browser's localStorage, which is the same place the storefront
@@ -87,7 +87,7 @@
     const first = !localStorage.getItem(AUTH_KEY);
     $('#app').innerHTML = `
       <div class="login-wrap"><form class="login-card" id="login-form">
-        <div class="brand" style="padding:0;border:0"><b>Vastrika Waves</b><span class="badge-admin">ADMIN</span></div>
+        <div class="brand" style="padding:0;border:0"><b>Vastrika Weaves</b><span class="badge-admin">ADMIN</span></div>
         <h1>${first ? 'Set an admin password' : 'Welcome back'}</h1>
         <p>${first ? 'First visit: choose a password (min. 6 characters). It is stored only in this browser.' : 'Enter your admin password to continue.'}</p>
         <label class="fld"><span>Password</span><input class="inp" type="password" name="pw" required autofocus minlength="${first ? 6 : 1}" autocomplete="${first ? 'new-password' : 'current-password'}"></label>
@@ -141,10 +141,10 @@
     const newInq = allInquiries().filter(i => i.status === 'new').length;
     const badge = { orders: newOrders, inquiries: newInq };
     $('#app').innerHTML = `
-      <div class="topbar no-print"><button data-act="menu" aria-label="Menu"><span class="material-symbols-outlined">menu</span></button><b class="serif" style="font-size:20px">Vastrika Waves</b><span class="badge-admin">ADMIN</span></div>
+      <div class="topbar no-print"><button data-act="menu" aria-label="Menu"><span class="material-symbols-outlined">menu</span></button><b class="serif" style="font-size:20px">Vastrika Weaves</b><span class="badge-admin">ADMIN</span></div>
       <div class="shell">
         <aside class="sidebar no-print" id="sidebar">
-          <div class="brand"><b>Vastrika Waves</b><span class="badge-admin">ADMIN</span></div>
+          <div class="brand"><b>Vastrika Weaves</b><span class="badge-admin">ADMIN</span></div>
           <nav class="nav">${TABS.map(([k, l, ic]) => `<a href="#/vw-portal/${k}" class="${k === tab ? 'active' : ''}"><span class="material-symbols-outlined">${ic}</span>${l}${badge[k] ? `<span class="count">${badge[k]}</span>` : ''}</a>`).join('')}</nav>
           <div class="logout"><button data-act="logout"><span class="material-symbols-outlined">logout</span>Logout</button></div>
         </aside>
@@ -199,7 +199,7 @@
       body{font-family:Arial,sans-serif;color:#211A1A;padding:40px;max-width:760px;margin:auto}h1{font-family:Georgia,serif;color:#4D1219;margin:0}
       table{width:100%;border-collapse:collapse;margin-top:24px}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}td:last-child,th:last-child{text-align:right}
       .r{display:flex;justify-content:space-between;margin-top:6px}.m{color:#666;font-size:13px}</style></head><body>
-      <h1>Vastrika Waves</h1><div class="m">Tax invoice / order receipt</div><hr>
+      <h1>Vastrika Weaves</h1><div class="m">Tax invoice / order receipt</div><hr>
       <div class="r"><div><b>Order</b> #${esc(o.id)}<br><span class="m">${fmtD(o.placedAt)} ${fmtT(o.placedAt)}</span><br><span class="m">Payment: ${esc(c.payment || '')}</span></div>
       <div style="text-align:right"><b>${esc(c.name)}</b><br><span class="m">${esc(c.address)}<br>${esc(c.city)} ${esc(c.pin)}<br>${esc(c.phone)} · ${esc(c.email)}</span></div></div>
       <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>
@@ -207,7 +207,7 @@
       ${o.discount ? `<div class="r"><span>Discount (${esc(o.couponCode)})</span><span>− ${inr(o.discount)}</span></div>` : ''}
       <div class="r"><span>Shipping</span><span>Free</span></div>
       <div class="r" style="font-size:18px"><b>Total</b><b>${inr(o.total)}</b></div>
-      <p class="m" style="margin-top:32px">Thank you for shopping with Vastrika Waves.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
+      <p class="m" style="margin-top:32px">Thank you for shopping with Vastrika Weaves.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
   }
 
   // ---------------------------------------------------------------- inquiries model
@@ -483,14 +483,14 @@
       if (!list.length) return '<div class="empty">No abandoned carts. When a visitor enters contact details at checkout but doesn\'t order, the cart appears here.</div>';
       const col = { active: 'purple', contacted: 'info', recovered: 'ok', converted: 'gray' };
       return `<div class="tbl-wrap"><table><thead><tr><th>Customer</th><th>Contact Details</th><th>Cart Items</th><th>Cart Total</th><th>Last Active</th><th>Status</th><th>Actions</th></tr></thead><tbody>${list.map((c, k) => {
-        const msg = `Hi ${c.name || ''}, you left some beautiful sarees in your bag at Vastrika Waves. Complete your order whenever you're ready — happy to help!`;
+        const msg = `Hi ${c.name || ''}, you left some beautiful sarees in your bag at Vastrika Weaves. Complete your order whenever you're ready — happy to help!`;
         const wa = c.phone ? `https://wa.me/91${String(c.phone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(msg)}` : '';
         return `<tr class="${k % 2 ? 'alt' : ''}"><td><b style="font-size:15px">${esc(c.name || 'Guest')}</b><div class="muted small">Session: ${esc(c.sid)}</div></td>
           <td class="cust"><span class="line" style="color:var(--text);font-size:14px">${esc(c.email || '—')} ${c.email ? `<button class="icon-btn" data-act="copy" data-v="${esc(c.email)}"><span class="material-symbols-outlined" style="font-size:15px">content_copy</span></button>` : ''}</span><span class="line" style="color:var(--text);font-size:14px"><span class="material-symbols-outlined ph" style="font-size:15px">call</span>${c.phone ? '+91 ' + esc(c.phone) : '—'}</span></td>
           <td>${(c.items || []).map(i => `<div class="prod" style="margin-bottom:4px"><img src="${esc(imgUrl(i.image))}" style="width:28px;height:38px" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"><span style="font-size:13px">${i.qty}× ${esc(i.name)}</span></div>`).join('')}</td>
           <td style="font-weight:600;font-size:16px">${inr(c.total)}</td><td>${fmtShort(c.lastActive)},<br><span class="muted small">${fmtT(c.lastActive)}</span></td>
           <td><span class="chip ${col[c.status] || 'gray'}">${esc(c.status)}</span></td>
-          <td><div class="wrap-actions"><div class="act">${wa ? `<a class="btn sm green" target="_blank" rel="noopener" href="${wa}">WhatsApp</a>` : ''}${c.email ? `<a class="btn sm blue" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('You left something behind at Vastrika Waves')}&body=${encodeURIComponent(msg)}">Email</a>` : ''}</div>
+          <td><div class="wrap-actions"><div class="act">${wa ? `<a class="btn sm green" target="_blank" rel="noopener" href="${wa}">WhatsApp</a>` : ''}${c.email ? `<a class="btn sm blue" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('You left something behind at Vastrika Weaves')}&body=${encodeURIComponent(msg)}">Email</a>` : ''}</div>
           <button class="btn sm" data-act="cart-s" data-s="contacted" data-sid="${esc(c.sid)}">Contacted</button><button class="btn sm green" data-act="cart-s" data-s="recovered" data-sid="${esc(c.sid)}">Recovered ✓</button></div></td></tr>`;
       }).join('')}</tbody></table></div>`;
     },
