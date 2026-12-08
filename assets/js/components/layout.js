@@ -10,16 +10,16 @@
 
   // ---------- Header ----------
   function headerHTML() {
-    const desktopLink = 'font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change';
+    const desktopLink = 'rounded-full px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change';
     return `
-    <div class="bg-brand-maroon text-light-on-primary px-gutter-md lg:px-gutter-xl py-gutter-sm text-center">
+    <div class="bg-brand-maroon text-light-on-surface px-gutter-md lg:px-gutter-xl py-gutter-sm text-center">
       <p class="font-label text-label-sm sm:text-label-md tracking-wide">
         <span class="hidden sm:inline">Complimentary Pan-India Shipping · Silk Mark Certified Handlooms · Handpicked with Love</span>
         <span class="sm:hidden">Free Pan-India Shipping · Silk Mark Certified</span>
       </p>
     </div>
-    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-gutter-sm lg:gap-gutter-lg px-gutter-md lg:px-gutter-xl py-gutter-sm lg:py-gutter-md">
+    <header class="vw-header sticky top-0 z-30 px-gutter-sm lg:px-gutter-xl pt-gutter-sm lg:pt-gutter-md">
+      <div class="vw-nav mx-auto flex max-w-7xl items-center justify-between gap-gutter-sm lg:gap-gutter-md pl-gutter-sm pr-gutter-sm lg:pl-gutter-lg lg:pr-gutter-sm py-gutter-xs lg:py-gutter-sm">
         <div class="flex items-center gap-gutter-xs">
           <button id="open-menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-light-on-surface hover:bg-light-surface-container-low">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
@@ -32,7 +32,7 @@
             </div>
           </a>
         </div>
-        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
           ${SITE.nav.map(n => navLink(n, desktopLink)).join('')}
         </nav>
         <div class="flex shrink-0 items-center gap-gutter-xs sm:gap-gutter-sm">
@@ -47,14 +47,14 @@
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
             <span id="wishlist-count" class="hidden absolute -top-1 -right-1 h-5 w-5 items-center justify-center rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">0</span>
           </button>
-          <button id="open-bag-btn" type="button" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary h-10 w-10 sm:w-auto sm:px-gutter-md text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
+          <button id="open-bag-btn" type="button" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary h-10 w-10 sm:w-auto sm:px-gutter-md text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
             <span class="hidden sm:inline font-label text-label-lg">Bag</span>
-            <span id="bag-count" class="absolute -top-1 -right-1 sm:static font-mono text-mono-sm tabular-nums rounded-full bg-brand-gold text-light-primary px-1.5 sm:px-gutter-sm py-0.5 leading-none sm:leading-4">0</span>
+            <span id="bag-count" class="absolute -top-1 -right-1 sm:static font-mono text-mono-sm tabular-nums rounded-full bg-brand-gold text-light-on-primary px-1.5 sm:px-gutter-sm py-0.5 leading-none sm:leading-4">0</span>
           </button>
         </div>
       </div>
-      <div id="mobile-search" class="hidden md:hidden border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+      <div id="mobile-search" class="vw-nav hidden md:hidden mx-gutter-sm mt-gutter-xs px-gutter-md py-gutter-sm">
         <form id="mobile-search-form" role="search" class="flex items-center rounded-full border border-light-outline-variant bg-ivory-ground px-gutter-md py-gutter-sm focus-within:border-light-primary">
           <span class="material-symbols-outlined text-title-lg text-light-outline mr-gutter-sm" aria-hidden="true">search</span>
           <input id="mobile-search-input" data-search-input type="search" aria-label="Search sarees by weave, fabric, or occasion" placeholder="Search Banarasi, Organza..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
@@ -74,9 +74,9 @@
     const care = [['Silk Care Guide', 'pages/silk-care.html'], ['Shipping & Returns', 'pages/shipping-returns.html'], ['Book Video Styling', 'pages/styling.html'], ['FAQs', 'pages/faq.html'], ['Contact Us', 'pages/contact.html']];
     const company = [['Our Story', 'pages/about.html'], ['Our Weavers', 'pages/weavers.html'], ['Privacy Policy', 'pages/privacy.html'], ['Terms of Service', 'pages/terms.html']];
     return `
-    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest py-gutter-xl">
+    <footer class="border-t border-brand-gold bg-brand-charcoal py-gutter-xl">
       <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
-        <div class="grid grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="grid grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl pb-gutter-xl border-b border-brand-gold/60">
           <div class="col-span-2 lg:col-span-4 flex flex-col gap-gutter-md">
             <div class="flex items-center gap-gutter-sm">
               <img src="${url('assets/img/logo-192.png')}" alt="Vastrika Weaves emblem" class="h-12 w-12 rounded-full object-cover border border-brand-gold">
@@ -102,7 +102,7 @@
             <p class="font-body text-body-sm text-light-on-surface-variant">Early access to small-batch festive weaves and trunk shows.</p>
             <form id="newsletter-form" class="flex items-center gap-gutter-sm mt-gutter-xs">
               <input type="email" required placeholder="you@domain.com" aria-label="Email address" class="min-w-0 flex-1 rounded-full border border-light-outline-variant bg-ivory-ground px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
-              <button type="submit" class="shrink-0 rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary hover:bg-light-primary-container"><span class="font-label text-label-md">Subscribe</span></button>
+              <button type="submit" class="shrink-0 rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-md">Subscribe</span></button>
             </form>
             <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs pt-gutter-sm">
               ${company.map(([l, h]) => `<a href="${url(h)}" class="${a}">${l}</a>`).join('')}
@@ -121,7 +121,7 @@
   const closeBtn = label => `<button type="button" data-close aria-label="${label}" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-outline-variant text-light-on-surface hover:border-light-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>`;
   function overlaysHTML() {
     return `
-    <div id="mobile-menu" class="overlay hidden fixed inset-0 z-50 flex bg-light-on-surface/40" role="dialog" aria-modal="true" aria-label="Menu">
+    <div id="mobile-menu" class="overlay hidden fixed inset-0 z-50 flex bg-black/60" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="panel-left flex w-[85%] max-w-sm flex-col bg-light-surface-container-lowest p-gutter-lg border-r border-light-outline-variant overflow-y-auto">
         <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
           <div class="flex items-center gap-gutter-sm">
@@ -142,7 +142,7 @@
       </div>
     </div>
 
-    <div id="bag-drawer" class="overlay hidden fixed inset-0 z-50 flex justify-end bg-light-on-surface/40" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+    <div id="bag-drawer" class="overlay hidden fixed inset-0 z-50 flex justify-end bg-black/60" role="dialog" aria-modal="true" aria-labelledby="bag-title">
       <div class="panel-right flex w-full max-w-md flex-col bg-light-surface-container-lowest p-gutter-md sm:p-gutter-lg border-l border-light-outline-variant">
         <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
           <h2 id="bag-title" class="font-headline text-headline-md text-light-primary">Your Shopping Bag</h2>
@@ -152,13 +152,13 @@
         <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between"><span class="font-body text-body-sm text-light-on-surface-variant">Shipping</span><span class="font-body text-body-sm text-light-secondary">Free</span></div>
           <div class="flex items-center justify-between"><span class="font-title text-title-md text-light-on-surface">Subtotal</span><span id="bag-subtotal" class="font-mono text-mono-md text-light-primary tabular-nums">₹0</span></div>
-          <a id="checkout-btn" href="${url('pages/checkout.html')}" class="mt-gutter-xs w-full rounded-full bg-light-primary py-gutter-md text-center text-light-on-primary hover:bg-light-primary-container"><span class="font-label text-label-lg">Proceed to Checkout</span></a>
+          <a id="checkout-btn" href="${url('pages/checkout.html')}" class="mt-gutter-xs w-full rounded-full bg-light-primary py-gutter-md text-center text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Proceed to Checkout</span></a>
           <a href="${url('pages/cart.html')}" class="w-full rounded-full border border-light-primary py-gutter-sm text-center text-light-primary hover:bg-light-surface-container-low"><span class="font-label text-label-md">View Full Bag</span></a>
         </div>
       </div>
     </div>
 
-    <div id="wishlist-drawer" class="overlay hidden fixed inset-0 z-50 flex justify-end bg-light-on-surface/40" role="dialog" aria-modal="true" aria-labelledby="wishlist-title">
+    <div id="wishlist-drawer" class="overlay hidden fixed inset-0 z-50 flex justify-end bg-black/60" role="dialog" aria-modal="true" aria-labelledby="wishlist-title">
       <div class="panel-right flex w-full max-w-md flex-col bg-light-surface-container-lowest p-gutter-md sm:p-gutter-lg border-l border-light-outline-variant">
         <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
           <h2 id="wishlist-title" class="font-headline text-headline-md text-light-primary">Saved Sarees</h2>
@@ -169,7 +169,7 @@
       </div>
     </div>
 
-    <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-[70] rounded-full bg-brand-maroon px-gutter-lg py-gutter-sm text-center text-light-on-primary border border-brand-gold" role="status" aria-live="polite">
+    <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-[70] rounded-full bg-brand-maroon px-gutter-lg py-gutter-sm text-center text-light-on-surface border border-brand-gold" role="status" aria-live="polite">
       <span id="toast-msg" class="font-label text-label-md"></span>
     </div>`;
   }

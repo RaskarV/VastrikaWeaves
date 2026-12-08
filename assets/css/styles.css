@@ -1,4 +1,7 @@
-/* Vastrika Weaves — small additions on top of Tailwind */
+/* Vastrika Weaves — small additions on top of Tailwind
+   Oxblood Noir (sampled from the logo): page #0C0607 · cards #140A0C · oxblood glow #420810 / #6B1426
+   Antique Gold #C9A262 · Champagne #F4EBDD · footer #080405 */
+:root { color-scheme: dark; }
 .material-symbols-outlined {
   display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
   overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
@@ -10,41 +13,46 @@ body.no-scroll { overflow: hidden; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Image placeholder while loading or if a remote image fails */
-.img-fallback { background: #FAEAEA; }
+.img-fallback { background: #140A0C; }
+
+/* Brand text selection + keyboard focus */
+::selection { background: #C9A262; color: #0C0607; }
+:focus-visible { outline: 2px solid #C9A262; outline-offset: 2px; }
 
 /* Filter chips */
 .filter-chip {
   display: inline-flex; align-items: center; flex-shrink: 0;
-  border-radius: 9999px; border: 1px solid #D9C1C1; background: #fff; color: #211A1A;
+  border-radius: 9999px; border: 1px solid rgba(201,162,98,.18); background: #140A0C; color: #F4EBDD;
   padding: 8px 16px; transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out;
 }
-.filter-chip:hover { border-color: #300007; color: #300007; }
-.filter-chip[aria-pressed="true"] { border-color: #300007; background: #300007; color: #fff; }
+.filter-chip:hover { border-color: #C9A262; background: #2A0C14; color: #F4EBDD; }
+.filter-chip[aria-pressed="true"] { border-color: #C9A262; background: #C9A262; color: #0C0607; }
 
 /* Mobile menu links */
 .menu-link {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 0; border-bottom: 1px solid #F4E5E4;
-  font-family: "Poppins", system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #211A1A;
+  padding: 14px 0; border-bottom: 1px solid rgba(201,162,98,.18);
+  font-family: "Poppins", system-ui, sans-serif; font-size: 16px; font-weight: 500; color: #F4EBDD;
 }
-.menu-link:hover { color: #300007; }
-.menu-link .material-symbols-outlined { color: #867272; font-size: 20px; }
+.menu-link:hover { color: #C9A262; }
+.menu-link .material-symbols-outlined { color: #C9A262; font-size: 20px; }
 
 /* Checkout form fields */
 .field { display: flex; flex-direction: column; gap: 4px; }
-.field > span { font-family: "Poppins", system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .4px; color: #534343; }
+.field > span { font-family: "Poppins", system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .4px; color: #B8AA98; }
 .field input, .field textarea {
-  width: 100%; border-radius: 12px; border: 1px solid #D9C1C1; background: #FAF7F2;
-  padding: 10px 14px; font-size: 14px; color: #211A1A;
+  width: 100%; border-radius: 12px; border: 1px solid rgba(201,162,98,.18); background: #0C0607;
+  padding: 10px 14px; font-size: 14px; color: #F4EBDD;
 }
-.field input:focus, .field textarea:focus { border-color: #300007; box-shadow: none; outline: none; }
-.field.invalid input, .field.invalid textarea { border-color: #BA1A1A; }
+.field input::placeholder, .field textarea::placeholder { color: #8B7C6C; }
+.field input:focus, .field textarea:focus { border-color: #C9A262; box-shadow: none; outline: none; }
+.field.invalid input, .field.invalid textarea { border-color: #F28B82; }
 .pay-option {
-  display: flex; align-items: center; gap: 10px; border: 1px solid #D9C1C1; border-radius: 12px;
+  display: flex; align-items: center; gap: 10px; border: 1px solid rgba(201,162,98,.18); border-radius: 12px; background: #140A0C;
   padding: 10px 14px; font-size: 14px; cursor: pointer;
 }
-.pay-option:has(input:checked) { border-color: #300007; background: #FFF0F0; }
-.pay-option input { color: #300007; }
+.pay-option:has(input:checked) { border-color: #C9A262; background: #2A0C14; box-shadow: inset 0 0 0 1px #C9A262; }
+.pay-option input { color: #C9A262; }
 
 /* Overlay + panel animations */
 .overlay { animation: fadeIn .28s cubic-bezier(.2,0,0,1); }
@@ -64,38 +72,129 @@ body.no-scroll { overflow: hidden; }
 
 /* Placeholder for information that has not been supplied yet: [square-bracket text] */
 .ph-text {
-  display: inline-block; border: 1px dashed #C89D48; background: #FFF0F0; color: #7B5802;
+  display: inline-block; border: 1px dashed #C9A262; background: #2A0C14; color: #F4EBDD;
   border-radius: 6px; padding: 1px 8px; font-size: 13px; line-height: 20px;
 }
 /* Placeholder block for photos or sections that are not ready */
 .ph-box {
   display: flex; align-items: center; justify-content: center; text-align: center;
-  border: 1px dashed #C89D48; background: #FAEAEA; color: #7B5802; border-radius: 12px; padding: 16px;
+  border: 1px dashed #C9A262; background: #140A0C; color: #F4EBDD; border-radius: 12px; padding: 16px;
   font-size: 13px;
 }
 
 /* Readable long-form text (policies, care guide, story) */
-.prose-vw h2 { font-family: "Playfair", Georgia, serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #300007; margin: 32px 0 8px; }
-.prose-vw h3 { font-family: "Poppins", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #211A1A; margin: 20px 0 4px; }
-.prose-vw p, .prose-vw li { font-size: 14px; line-height: 24px; color: #534343; }
+.prose-vw h2 { font-family: "Playfair", Georgia, serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #F4EBDD; margin: 32px 0 8px; }
+.prose-vw h3 { font-family: "Poppins", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #F4EBDD; margin: 20px 0 4px; }
+.prose-vw p, .prose-vw li { font-size: 14px; line-height: 24px; color: #B8AA98; }
 .prose-vw p { margin: 8px 0; }
 .prose-vw ul { list-style: disc; padding-left: 20px; margin: 8px 0; }
-.prose-vw a { color: #7B5802; text-decoration: underline; }
+.prose-vw a { color: #C9A262; text-decoration: underline; }
 
 /* FAQ accordion (native <details>) */
-.faq-item { border: 1px solid #D9C1C1; border-radius: 12px; background: #fff; padding: 0 20px; }
-.faq-item[open] { border-color: #C89D48; }
-.faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; font-family: "Poppins", system-ui, sans-serif; font-weight: 500; color: #211A1A; }
+.faq-item { border: 1px solid rgba(201,162,98,.18); border-radius: 12px; background: #140A0C; padding: 0 20px; }
+.faq-item[open] { border-color: #C9A262; }
+.faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; font-family: "Poppins", system-ui, sans-serif; font-weight: 500; color: #F4EBDD; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; font-size: 22px; color: #7B5802; line-height: 1; }
+.faq-item summary::after { content: "+"; font-size: 22px; color: #C9A262; line-height: 1; }
 .faq-item[open] summary::after { content: "–"; }
-.faq-item .faq-body { padding: 0 0 16px; font-size: 14px; line-height: 24px; color: #534343; }
+.faq-item .faq-body { padding: 0 0 16px; font-size: 14px; line-height: 24px; color: #B8AA98; }
 
 /* Select + generic inputs on forms outside checkout */
-.field select { width: 100%; border-radius: 12px; border: 1px solid #D9C1C1; background: #FAF7F2; padding: 10px 14px; font-size: 14px; color: #211A1A; }
-.field select:focus { border-color: #300007; box-shadow: none; outline: none; }
-.field.invalid select { border-color: #BA1A1A; }
+.field select { width: 100%; border-radius: 12px; border: 1px solid rgba(201,162,98,.18); background: #0C0607; padding: 10px 14px; font-size: 14px; color: #F4EBDD; }
+.field select:focus { border-color: #C9A262; box-shadow: none; outline: none; }
+.field.invalid select { border-color: #F28B82; }
 
 /* Product gallery thumbnails */
-.thumb { border: 1px solid #D9C1C1; border-radius: 8px; overflow: hidden; background: #FAEAEA; }
-.thumb[aria-pressed="true"] { border-color: #300007; }
+.thumb { border: 1px solid rgba(201,162,98,.18); border-radius: 8px; overflow: hidden; background: #140A0C; }
+.thumb[aria-pressed="true"] { border-color: #C9A262; }
+
+
+/* =====================================================================
+   Oxblood Noir — glow & blending layer
+   Near-black base, soft oxblood + gold glows that fade into the dark,
+   hairline gold borders, pill navbar, diamond dividers.
+   ===================================================================== */
+html { background: #0C0607; }
+body {
+  background-color: #0C0607;
+  background-image:
+    radial-gradient(70% 42% at 50% -6%, rgba(107, 20, 38, .50), transparent 72%),
+    radial-gradient(40% 32% at 100% 28%, rgba(201, 162, 98, .07), transparent 72%),
+    radial-gradient(55% 40% at 0% 72%, rgba(66, 8, 16, .55), transparent 72%),
+    radial-gradient(60% 28% at 50% 100%, rgba(201, 162, 98, .09), transparent 72%);
+  background-attachment: fixed;
+}
+
+/* Floating pill navbar */
+.vw-header { background: transparent; pointer-events: none; }
+.vw-header > * { pointer-events: auto; }
+.vw-nav {
+  background: rgba(12, 6, 7, .72);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 162, 98, .22);
+  border-radius: 9999px;
+  box-shadow: 0 14px 40px -14px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(244, 235, 221, .05);
+}
+nav[aria-label="Primary navigation"] a.text-light-primary {
+  background: #C9A262; color: #0C0607 !important; font-weight: 600;
+  box-shadow: 0 6px 20px -8px rgba(201, 162, 98, .7);
+}
+nav[aria-label="Primary navigation"] a:not(.text-light-primary):hover { background: rgba(201, 162, 98, .10); }
+
+/* Sections blend into one another instead of sitting in hard colour blocks */
+main > section { position: relative; border-color: transparent !important; }
+main > section[class*="bg-light-surface-container"],
+main > section[class*="bg-brand-maroon"] {
+  background-image: linear-gradient(180deg, rgba(66, 8, 16, 0) 0%, rgba(66, 8, 16, .62) 50%, rgba(66, 8, 16, 0) 100%) !important;
+  background-color: transparent !important;
+}
+/* Hero: oxblood glow from above, a warm gold glow rising from below */
+main > section:first-child {
+  background-image:
+    radial-gradient(60% 75% at 50% 0%, rgba(107, 20, 38, .45), transparent 70%),
+    radial-gradient(55% 40% at 50% 100%, rgba(201, 162, 98, .13), transparent 72%);
+}
+
+/* Gold diamond divider between sections */
+main > section + section::after {
+  content: ""; position: absolute; top: 0; left: 6%; right: 6%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0, rgba(201, 162, 98, .45) 40%, transparent 40%, transparent 60%, rgba(201, 162, 98, .45) 60%, transparent 100%);
+}
+main > section + section::before {
+  content: ""; position: absolute; top: -4px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
+  background: #C9A262; transform: rotate(45deg); pointer-events: none; z-index: 1;
+  box-shadow: 0 0 14px rgba(201, 162, 98, .7);
+}
+
+/* Cards: faint top-left sheen + thin gold hairline that brightens on hover */
+[class*="bg-light-surface-container-lowest"][class*="border"] {
+  background-image: linear-gradient(155deg, rgba(244, 235, 221, .05), rgba(244, 235, 221, 0) 55%);
+}
+a[class*="bg-light-surface-container-lowest"][class*="border"]:hover,
+article[class*="bg-light-surface-container-lowest"]:hover {
+  border-color: rgba(201, 162, 98, .5);
+  box-shadow: 0 18px 44px -22px rgba(201, 162, 98, .35);
+}
+
+/* Primary pills: gold glow + dark arrow circle (as on the reference) */
+a[class~="bg-light-primary"][class~="rounded-full"], button[class~="bg-light-primary"][class~="rounded-full"] {
+  box-shadow: 0 10px 28px -12px rgba(201, 162, 98, .65);
+}
+a[class~="bg-light-primary"][class~="px-gutter-xl"]::after,
+button[class~="bg-light-primary"][class~="px-gutter-xl"]::after {
+  content: "\2197"; display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 28px; height: 28px; margin-left: 4px; border-radius: 50%;
+  background: #0C0607; color: #C9A262; font-size: 14px; line-height: 1;
+  transition: transform .2s ease-out;
+}
+a[class~="bg-light-primary"][class~="px-gutter-xl"]:hover::after,
+button[class~="bg-light-primary"][class~="px-gutter-xl"]:hover::after { transform: translate(2px, -2px); }
+
+/* Italic gold accent word in headlines */
+.vw-accent { font-style: italic; color: #C9A262; font-weight: 500; }
+
+/* Footer glows up from the bottom edge */
+footer { background-image: radial-gradient(60% 90% at 50% 120%, rgba(66, 8, 16, .65), transparent 70%); }
+
+/* Soft scrollbar */
+* { scrollbar-color: #3a1620 #0C0607; }

@@ -28,7 +28,7 @@
   const site = () => window.SITE || {};
   const siteUrl = p => '../' + p;
   const imgUrl = p => (/^(https?:|data:)/.test(p || '') ? p : '../' + (p || ''));
-  const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="112"><rect width="80" height="112" fill="#F1ECE7"/><text x="40" y="60" font-size="10" text-anchor="middle" fill="#B09A8F" font-family="Arial">No photo</text></svg>');
+  const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="112"><rect width="80" height="112" fill="#2A0C14"/><text x="40" y="60" font-size="10" text-anchor="middle" fill="#B8AA98" font-family="Arial">No photo</text></svg>');
 
   let toastTimer;
   function toast(msg) {
@@ -196,7 +196,7 @@
   function invoiceHTML(o) {
     const c = o.customer || {};
     return `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${esc(o.id)}</title><style>
-      body{font-family:Arial,sans-serif;color:#211A1A;padding:40px;max-width:760px;margin:auto}h1{font-family:Georgia,serif;color:#4D1219;margin:0}
+      body{font-family:Arial,sans-serif;color:#332522;padding:40px;max-width:760px;margin:auto}h1{font-family:Georgia,serif;color:#570D1D;margin:0}
       table{width:100%;border-collapse:collapse;margin-top:24px}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}td:last-child,th:last-child{text-align:right}
       .r{display:flex;justify-content:space-between;margin-top:6px}.m{color:#666;font-size:13px}</style></head><body>
       <h1>Vastrika Weaves</h1><div class="m">Tax invoice / order receipt</div><hr>
@@ -234,7 +234,7 @@
       const per = days.map(d => { const os = rev.filter(o => new Date(o.placedAt).toDateString() === d.toDateString()); return { d, n: os.length, sum: os.reduce((s, o) => s + o.total, 0) }; });
       const max = Math.max(1, ...per.map(p => p.sum));
       // status distribution
-      const groups = [['Delivered', ['delivered'], '#1E7B43'], ['Shipped', ['shipped'], '#2563EB'], ['Processing', ['processing'], '#D97706'], ['New / Confirmed', ['new', 'confirmed'], '#4D1219'], ['Cancelled / Return', ['cancelled', 'returned'], '#DC2626']];
+      const groups = [['Delivered', ['delivered'], '#1E7B43'], ['Shipped', ['shipped'], '#2563EB'], ['Processing', ['processing'], '#D97706'], ['New / Confirmed', ['new', 'confirmed'], '#C9A262'], ['Cancelled / Return', ['cancelled', 'returned'], '#DC2626']];
       const cnt = ks => orders.filter(o => ks.includes(ostatus(o))).length;
       lastEmails = [...new Set(orders.map(o => o.customer && o.customer.email).filter(Boolean))];
       const recent = orders.slice(0, 10);
@@ -359,7 +359,7 @@
   }
   function drawModalImgs() {
     const w = $('#modal-imgs'); if (!w) return;
-    w.innerHTML = modalImages.length ? modalImages.map((u, i) => `<div class="im"><img src="${esc(imgUrl(u))}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"><button type="button" data-act="img-del" data-i="${i}" aria-label="Remove">×</button>${i === 0 ? '<em>MAIN</em>' : `<em style="background:#6E6260;cursor:pointer" data-act="img-main" data-i="${i}">Make main</em>`}</div>`).join('') : '<span class="muted small">No photos yet — a placeholder tile is shown on the store.</span>';
+    w.innerHTML = modalImages.length ? modalImages.map((u, i) => `<div class="im"><img src="${esc(imgUrl(u))}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"><button type="button" data-act="img-del" data-i="${i}" aria-label="Remove">×</button>${i === 0 ? '<em>MAIN</em>' : `<em style="background:#2A0C14;cursor:pointer" data-act="img-main" data-i="${i}">Make main</em>`}</div>`).join('') : '<span class="muted small">No photos yet — a placeholder tile is shown on the store.</span>';
   }
   function downscale(file) {
     return new Promise(res => {

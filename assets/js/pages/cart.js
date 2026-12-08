@@ -45,7 +45,7 @@
         ${t.discount ? `<div class="flex justify-between"><span class="font-body text-body-sm text-light-on-surface-variant">Discount</span><span class="font-mono text-mono-sm text-light-secondary">− ${formatINR(t.discount)}</span></div>` : ''}
         <div class="flex justify-between"><span class="font-body text-body-sm text-light-on-surface-variant">Shipping</span><span class="font-body text-body-sm text-light-secondary">Free</span></div>
         <div class="flex justify-between border-t border-light-outline-variant pt-gutter-sm"><span class="font-title text-title-md">Total</span><span class="font-mono text-mono-md text-light-primary tabular-nums">${formatINR(t.total)}</span></div>
-        <a href="${url('pages/checkout.html')}" class="mt-gutter-sm w-full rounded-full bg-light-primary py-gutter-md text-center text-light-on-primary hover:bg-light-primary-container"><span class="font-label text-label-lg">Proceed to Checkout</span></a>
+        <a href="${url('pages/checkout.html')}" class="mt-gutter-sm w-full rounded-full bg-light-primary py-gutter-md text-center text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Proceed to Checkout</span></a>
         <a href="${url('pages/shop.html')}" class="text-center font-label text-label-md text-light-secondary underline">Continue shopping</a>
       </aside>
     </div>`;

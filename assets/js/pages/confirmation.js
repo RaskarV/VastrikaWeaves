@@ -21,5 +21,5 @@
       <p class="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs">Delivering to ${esc(order.customer.address)}, ${esc(order.customer.city)} ${esc(order.customer.pin)}</p>
     </div>
     <p class="font-body text-body-sm text-light-on-surface-variant"><span class="ph-text">[Payment confirmation + order email will be sent once the payment gateway is connected]</span></p>
-    <a href="${url('pages/shop.html')}" class="rounded-full bg-light-primary px-gutter-xl py-gutter-sm text-light-on-primary hover:bg-light-primary-container"><span class="font-label text-label-lg">Continue Shopping</span></a>`;
+    <a href="${url('pages/shop.html')}" class="rounded-full bg-light-primary px-gutter-xl py-gutter-sm text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Continue Shopping</span></a>`;
 })();

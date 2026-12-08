@@ -1,26 +1,28 @@
-/* Tailwind theme for Vastrika Weaves (design tokens taken from the reference design). */
+/* Tailwind theme for Vastrika Weaves: Oxblood Noir (colours sampled from the logo).
+   Page #0C0607 · cards #140A0C · oxblood glow #420810 / #6B1426 · Antique Gold #C9A262 · Champagne text #F4EBDD · footer #080405 */
 tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'brand-maroon': '#4D1219',
-        'brand-gold': '#C89D48',
-        'ivory-ground': '#FAF7F2',
-        'light-primary': '#300007',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#4D1219',
-        'light-on-primary-container': '#FFEDEC',
-        'light-secondary': '#7B5802',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FDCD73',
-        'light-error': '#BA1A1A',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#FFF0F0',
-        'light-surface-container': '#FAEAEA',
-        'light-on-surface': '#211A1A',
-        'light-on-surface-variant': '#534343',
-        'light-outline': '#867272',
-        'light-outline-variant': '#D9C1C1',
+        'brand-maroon': '#420810',
+        'brand-gold': '#C9A262',
+        'brand-charcoal': '#080405',
+        'ivory-ground': '#0C0607',
+        'light-primary': '#C9A262',
+        'light-on-primary': '#0C0607',
+        'light-primary-container': '#6B1426',
+        'light-on-primary-container': '#F4EBDD',
+        'light-secondary': '#C9A262',
+        'light-on-secondary': '#0C0607',
+        'light-secondary-container': '#420810',
+        'light-error': '#F28B82',
+        'light-surface-container-lowest': '#140A0C',
+        'light-surface-container-low': '#2A0C14',
+        'light-surface-container': '#140A0C',
+        'light-on-surface': '#F4EBDD',
+        'light-on-surface-variant': '#B8AA98',
+        'light-outline': '#8B7C6C',
+        'light-outline-variant': 'rgba(201, 162, 98, 0.18)',
       },
       borderRadius: {
         none: '0px', sm: '4px', DEFAULT: '8px', md: '12px', lg: '16px', xl: '24px', full: '9999px',

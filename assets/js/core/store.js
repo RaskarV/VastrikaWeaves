@@ -139,7 +139,7 @@
 
   // ---------- Image placeholders ----------
   // Any <img class="img-fallback"> whose file is missing swaps to a branded placeholder.
-  const PALETTES = [['#4D1219', '#C89D48'], ['#7B5802', '#FDCD73'], ['#002D30', '#C89D48'], ['#92484C', '#FFEDEC']];
+  const PALETTES = [['#420810', '#C9A262'], ['#6B1426', '#C9A262'], ['#0C0607', '#F4EBDD'], ['#140A0C', '#C9A262']];
   VW.placeholder = label => {
     const [bg, fg] = PALETTES[[...label].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETTES.length];
     const text = VW.esc(label.length > 34 ? label.slice(0, 32) + '…' : label);
@@ -194,7 +194,7 @@
             <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(s.price)}${s.mrp > s.price ? ` <s class="text-light-outline text-mono-sm">${formatINR(s.mrp)}</s>` : ''}</span>
             ${VW.inStock(s) ? '<span class="font-label text-label-sm text-light-secondary">Ready to Ship</span>' : '<span class="font-label text-label-sm text-light-error">Out of stock</span>'}
           </div>
-          <button type="button" data-add="${s.id}" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-sm sm:px-gutter-md py-gutter-sm text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container">
+          <button type="button" data-add="${s.id}" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-sm sm:px-gutter-md py-gutter-sm text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container hover:text-light-on-surface">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
             <span class="font-label text-label-md sm:text-label-lg">Add to Bag</span>
           </button>

@@ -1,7 +1,7 @@
 # Vastrika Weaves — Storefront
 
 A multi-page static storefront for Vastrika Weaves (curated Indian sarees). No build step.
-Brand colours, fonts and type scale are unchanged from the original design (`assets/js/config/tailwind.config.js`).
+Colours follow the **Oxblood Noir** theme, sampled from the logo: near-black page `#0C0607`, cards `#140A0C`, oxblood glows `#420810` / `#6B1426`, Antique Gold `#C9A262`, Champagne text `#F4EBDD`, footer `#080405`. All tokens live in `assets/js/config/tailwind.config.js`; the glow/blend layer (gradient backgrounds, pill navbar, diamond dividers) is at the bottom of `assets/css/styles.css`. Fonts and type scale are unchanged.
 
 ## Run it
 Use a tiny local server (recommended, so links like `pages/product.html?id=vw-01` behave like a real site):
@@ -35,7 +35,7 @@ vastrika-weaves/
 └── assets/
     ├── css/styles.css            Small extras on top of Tailwind (chips, drawers, placeholders)
     ├── js/
-    │   ├── config/tailwind.config.js   Brand colours, fonts, type scale (unchanged)
+    │   ├── config/tailwind.config.js   Brand palette, fonts, type scale
     │   ├── data/products.js            Saree catalog — edit here to add/re-price sarees
     │   ├── data/site.js                Contact details, social links, nav, shipping settings
     │   ├── core/store.js               Wishlist, bag, storage, toast, image placeholders, product card

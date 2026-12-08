@@ -118,7 +118,7 @@
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">local_shipping</span>Ships in 2–3 days · Free delivery</li>
         </ul>
         <div class="flex items-center gap-gutter-sm pt-gutter-sm">
-          <button type="button" data-add="${s.id}" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-md text-light-on-primary hover:bg-light-primary-container">
+          <button type="button" data-add="${s.id}" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-md text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span><span class="font-label text-label-lg">Add to Bag</span>
           </button>
           <button type="button" data-wish="${s.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Save to'} wishlist" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-light-outline-variant text-light-primary hover:border-brand-gold">
