@@ -122,7 +122,7 @@
     const tot = (f, k) => F.total(all, f, k);
     const CHEV = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>';
 
-    const soon = (n, on) => (n === 0 && !on ? '<span class="vw-soon">sample</span>' : `<span class="vw-count">${n}</span>`);
+    const soon = (n, on) => (n === 0 && !on ? '' : `<span class="vw-count">${n}</span>`);
     function treeHTML(f, tree, title) {
       const set = st[f];
       const rows = tree.map(m => {
@@ -139,7 +139,7 @@
           </div>
           ${open ? `<div class="vw-subs" role="group" aria-label="${esc(mname)} types">${subs.map(x => {
             const k = m.name + '|' + x, c = cnt(f, k), on = allOn || set.has(k), none = tot(f, k) === 0;
-            return `<div class="vw-row ${c === 0 && !on && !none ? 'is-empty' : ''}"><label class="vw-check"><input type="checkbox" data-facet="${f}" data-master="${esc(m.name)}" data-sub="${esc(x)}" ${on ? 'checked' : ''}><span>${esc(x)}</span></label>${none ? '<span class="vw-soon">sample</span>' : `<span class="vw-count">${c}</span>`}</div>`;
+            return `<div class="vw-row ${c === 0 && !on && !none ? 'is-empty' : ''}"><label class="vw-check"><input type="checkbox" data-facet="${f}" data-master="${esc(m.name)}" data-sub="${esc(x)}" ${on ? 'checked' : ''}><span>${esc(x)}</span></label>${none ? '' : `<span class="vw-count">${c}</span>`}</div>`;
           }).join('')}</div>` : ''}
         </div>`;
       }).join('');
@@ -148,7 +148,7 @@
     function flatHTML(f, items, title) {
       const rows = items.map(o => {
         const name = o.name, c = cnt(f, name), on = st[f].has(name), none = tot(f, name) === 0;
-        return `<div class="vw-row ${c === 0 && !on && !none ? 'is-empty' : ''}"><label class="vw-check"><input type="checkbox" data-facet="${f}" data-master="${esc(name)}" ${on ? 'checked' : ''}><span>${esc(o.title || name)}</span></label>${none ? '<span class="vw-soon">sample</span>' : `<span class="vw-count">${c}</span>`}</div>`;
+        return `<div class="vw-row ${c === 0 && !on && !none ? 'is-empty' : ''}"><label class="vw-check"><input type="checkbox" data-facet="${f}" data-master="${esc(name)}" ${on ? 'checked' : ''}><span>${esc(o.title || name)}</span></label>${none ? '' : `<span class="vw-count">${c}</span>`}</div>`;
       }).join('');
       return group(title, f, rows, st[f].size);
     }
@@ -156,7 +156,7 @@
       const rows = TAX.colours.map(c => {
         const t = tot('colour', c.name);
         const n = cnt('colour', c.name), on = st.colour.has(c.name);
-        return `<button type="button" class="vw-swatch ${n === 0 && !on ? 'is-empty' : ''}" data-facet="colour" data-value="${esc(c.name)}" aria-pressed="${on}" title="${esc(c.name)} (${n})"><span class="vw-dot" style="background:${c.hex}"></span><span class="vw-sw-name">${esc(c.name)}</span>${t === 0 ? '<span class="vw-soon">sample</span>' : `<span class="vw-count">${n}</span>`}</button>`;
+        return `<button type="button" class="vw-swatch ${n === 0 && !on ? 'is-empty' : ''}" data-facet="colour" data-value="${esc(c.name)}" aria-pressed="${on}" title="${esc(c.name)} (${n})"><span class="vw-dot" style="background:${c.hex}"></span><span class="vw-sw-name">${esc(c.name)}</span>${t === 0 ? '' : `<span class="vw-count">${n}</span>`}</button>`;
       }).join('');
       return group('Colour', 'colour', `<div class="vw-swatches">${rows}</div>`, st.colour.size);
     }
@@ -189,7 +189,7 @@
       const visible = limit ? items.slice(0, limit) : items.slice(0, shown);
       const grid = $('#product-grid'), empty = $('#empty-state');
       const count = $('#result-count');
-      if (count) count.textContent = real ? `${real} saree${real === 1 ? '' : 's'}` + (items.length > real ? ` · ${items.length - real} sample card${items.length - real === 1 ? '' : 's'}` : '') : (items.length ? 'No sarees in stock for this category yet — sample card shown' : '0 sarees');
+      if (count) count.textContent = real ? `${real} saree${real === 1 ? '' : 's'}` : (items.length ? 'No sarees in stock for this category yet' : '0 sarees');
       empty.classList.toggle('hidden', items.length > 0);
       grid.classList.toggle('hidden', items.length === 0);
       grid.innerHTML = visible.map(VW.cardHTML).join('');

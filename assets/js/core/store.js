@@ -187,8 +187,7 @@
     return `
       <article class="vw-sample group flex h-full flex-col justify-between overflow-hidden rounded-md p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md" data-sample="${esc(s.id)}">
         <div class="flex flex-col gap-gutter-sm">
-          <div class="vw-sample-art relative flex h-56 sm:h-72 w-full flex-col items-center justify-center gap-gutter-xs overflow-hidden rounded-sm text-center" style="background:${bg}" role="img" aria-label="Sample card for ${esc(s.leaf)} sarees">
-            <span class="absolute top-2 left-2 rounded-full border border-light-primary bg-light-surface-container-lowest/90 px-gutter-sm py-0.5 font-label text-label-sm text-light-primary">Sample card</span>
+          <div class="vw-sample-art relative flex h-56 sm:h-72 w-full flex-col items-center justify-center gap-gutter-xs overflow-hidden rounded-sm text-center" style="background:${bg}" role="img" aria-label="Category card for ${esc(s.leaf)} sarees">
             <span class="material-symbols-outlined text-light-primary" style="font-size:44px" aria-hidden="true">checkroom</span>
             <span class="px-gutter-md font-display text-title-lg text-light-on-surface">${esc(s.leaf)}</span>
             <span class="font-label text-label-sm text-light-on-surface-variant">${esc(s.kind)}</span>
