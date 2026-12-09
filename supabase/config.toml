@@ -1,0 +1,14 @@
+# Only the settings the Razorpay functions need. Run `supabase init` first if the CLI asks for a full config,
+# then keep these blocks. JWT checks are off because the storefront is a public site (publishable key, no login)
+# and Razorpay's webhook cannot send a Supabase JWT; each function validates its own input / signature instead.
+[functions.create-razorpay-order]
+verify_jwt = false
+
+[functions.verify-razorpay-payment]
+verify_jwt = false
+
+[functions.razorpay-webhook]
+verify_jwt = false
+
+[functions.order-status]
+verify_jwt = false
