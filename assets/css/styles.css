@@ -198,3 +198,96 @@ footer { background-image: radial-gradient(60% 90% at 50% 120%, rgba(66, 8, 16, 
 
 /* Soft scrollbar */
 * { scrollbar-color: #3a1620 #0C0607; }
+
+/* =====================================================================
+   Shop filters (sidebar on desktop, bottom sheet on mobile)
+   ===================================================================== */
+.vw-filter-panel {
+  background: linear-gradient(160deg, rgba(244, 235, 221, .05), rgba(244, 235, 221, 0) 55%), #140A0C;
+  border: 1px solid rgba(201, 162, 98, .2); border-radius: 20px; padding: 18px 16px;
+}
+@media (min-width: 1024px) {
+  .vw-filter-panel { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; }
+}
+@media (max-width: 1023px) {
+  .vw-filter-panel {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; max-height: 86vh; overflow-y: auto;
+    border-radius: 22px 22px 0 0; border-bottom: 0; padding: 0 16px 0;
+    transform: translateY(105%); transition: transform .28s ease-out; box-shadow: 0 -20px 60px rgba(0, 0, 0, .6);
+  }
+  .vw-filter-panel.is-open { transform: translateY(0); }
+  .vw-filter-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 16px 0 12px; background: #140A0C; }
+  .vw-filter-foot { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 12px; padding: 12px 0 calc(14px + env(safe-area-inset-bottom, 0px)); background: #140A0C; border-top: 1px solid rgba(201, 162, 98, .2); }
+}
+.vw-filter-panel::-webkit-scrollbar { width: 6px; }
+.vw-filter-panel::-webkit-scrollbar-thumb { background: #3a1620; border-radius: 6px; }
+
+.vw-group { border-top: 1px solid rgba(201, 162, 98, .16); }
+.vw-group:first-of-type { border-top: 0; }
+.vw-group > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 14px 2px;
+  font-family: 'Poppins', system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: #F4EBDD;
+}
+.vw-group > summary::-webkit-details-marker { display: none; }
+.vw-group > summary > span:first-child { flex: 1; }
+.vw-group > summary > .material-symbols-outlined { color: #C9A262; transition: transform .2s; }
+.vw-group[open] > summary > .material-symbols-outlined { transform: rotate(180deg); }
+.vw-badge { background: #C9A262; color: #0C0607; border-radius: 999px; padding: 0 7px; font-size: 11px; line-height: 18px; font-weight: 700; }
+.vw-body { padding: 0 2px 14px; display: flex; flex-direction: column; gap: 2px; }
+
+.vw-row { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+.vw-row.is-empty { opacity: .38; }
+.vw-check { flex: 1; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: #F4EBDD; line-height: 1.25; }
+.vw-check input {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 17px; height: 17px; margin: 0; border-radius: 5px;
+  border: 1.5px solid rgba(201, 162, 98, .6); background: transparent; display: inline-grid; place-items: center; cursor: pointer;
+}
+.vw-check input:checked { background: #C9A262; border-color: #C9A262; }
+.vw-check input:checked::after { content: ""; width: 9px; height: 5px; border-left: 2px solid #0C0607; border-bottom: 2px solid #0C0607; transform: rotate(-45deg) translate(1px, -1px); }
+.vw-check input:indeterminate { background: #C9A262; border-color: #C9A262; }
+.vw-check input:indeterminate::after { content: ""; width: 9px; height: 0; border-top: 2px solid #0C0607; }
+.vw-check input:focus-visible { outline: 2px solid #C9A262; outline-offset: 2px; }
+.vw-count { font-size: 12px; color: #B8AA98; font-variant-numeric: tabular-nums; min-width: 18px; text-align: right; }
+.vw-exp { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: #C9A262; }
+.vw-exp:hover { background: rgba(201, 162, 98, .12); }
+.vw-exp .material-symbols-outlined { transition: transform .2s; font-size: 20px; }
+.vw-exp.is-open .material-symbols-outlined { transform: rotate(180deg); }
+.vw-subs { margin: 2px 0 6px 9px; padding-left: 14px; border-left: 1px solid rgba(201, 162, 98, .28); display: flex; flex-direction: column; }
+.vw-subs .vw-check { font-size: 13.5px; color: #D9CDB9; }
+
+.vw-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.vw-swatch {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; text-align: left;
+  border: 1px solid rgba(201, 162, 98, .18); color: #F4EBDD; font-size: 13px; transition: border-color .15s, background .15s;
+}
+.vw-swatch:hover { border-color: rgba(201, 162, 98, .6); }
+.vw-swatch[aria-pressed="true"] { border-color: #C9A262; background: rgba(201, 162, 98, .14); }
+.vw-swatch.is-empty { opacity: .38; }
+.vw-sw-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vw-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(244, 235, 221, .35); }
+
+.vw-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 5px 12px; border-radius: 999px;
+  background: rgba(201, 162, 98, .14); border: 1px solid rgba(201, 162, 98, .45); color: #F4EBDD; font-size: 13px;
+}
+.vw-chip .material-symbols-outlined { font-size: 16px; color: #C9A262; }
+.vw-chip:hover { background: rgba(201, 162, 98, .26); }
+.vw-clear { font-size: 13px; color: #C9A262; text-decoration: underline; padding: 4px 6px; }
+
+/* ---- dropdown-style master categories (Fabric, Occasion Wear, State) ---- */
+.vw-tree { border: 1px solid rgba(201, 162, 98, .2); border-radius: 12px; background: rgba(244, 235, 221, .03); transition: border-color .15s; }
+.vw-tree + .vw-tree { margin-top: 6px; }
+.vw-tree.is-open { border-color: rgba(201, 162, 98, .55); background: rgba(201, 162, 98, .06); }
+.vw-master { display: flex; align-items: center; gap: 4px; padding-left: 10px; }
+.vw-master-check { flex: 0 0 auto !important; }
+.vw-master-btn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 10px 8px 10px 4px; text-align: left; color: #F4EBDD; font-size: 14px; font-weight: 500; }
+.vw-master-name { flex: 1; min-width: 0; }
+.vw-master-btn .material-symbols-outlined { color: #C9A262; transition: transform .2s; font-size: 22px; }
+.vw-tree.is-open .vw-master-btn .material-symbols-outlined { transform: rotate(180deg); }
+.vw-tree .vw-subs { margin: 0; padding: 4px 12px 10px 14px; border-left: 0; border-top: 1px solid rgba(201, 162, 98, .22); max-height: 18rem; overflow-y: auto; }
+.vw-soon { font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: #C9A262; border: 1px dashed rgba(201, 162, 98, .5); border-radius: 999px; padding: 0 7px; line-height: 17px; white-space: nowrap; }
+.vw-master-btn .vw-badge { margin-right: 2px; }
+
+/* ---- sample (placeholder) saree cards ---- */
+.vw-sample { background: rgba(244, 235, 221, .03); border: 1px dashed rgba(201, 162, 98, .55); }
+.vw-sample-art { box-shadow: inset 0 0 0 1px rgba(201, 162, 98, .25), inset 0 -60px 80px -40px rgba(0, 0, 0, .55); }

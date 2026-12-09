@@ -82,46 +82,12 @@ Filter / search / sort, wishlist and bag (saved in the visitor's browser), produ
 Indian mobile/PIN validation, order confirmation, styling-call and contact forms, newsletter signup.
 
 ## Not connected yet
-- Emails, and server-side storage of Cash-on-Delivery orders. (Online payments now run through Razorpay, see "Razorpay setup".) Orders, styling requests, contact messages and
+- Payments (Razorpay / UPI), real order storage and emails. Orders, styling requests, contact messages and
   newsletter emails are kept only in the visitor's browser (`localStorage`: `vw-orders`, `vw-styling-requests`,
   `vw-contact-messages`, `vw-newsletter`) until a backend is added.
 - PIN-code delivery check is a placeholder message until a courier API is connected.
 - Tailwind is still loaded from its CDN (deferred). For the best speed score, compile it to a CSS file before launch.
 - Privacy Policy and Terms are drafts and need legal review.
-
-## Razorpay setup
-Online payments use Razorpay Checkout in the browser plus four Supabase Edge Functions (`supabase/functions/`):
-`create-razorpay-order` (prices the cart from the database, holds stock, creates or reuses the Razorpay order), `verify-razorpay-payment`
-(checks the signature, asks Razorpay to confirm the payment, marks the order paid once), `order-status` (lets the browser recover a payment it lost track of)
-and `razorpay-webhook` (safety net if the customer closes the tab after paying).
-
-**Double/lost-payment protection:** one Razorpay order per cart (retries reuse it; Razorpay accepts only one payment per order), a 20-minute stock hold,
-a "paid in the last 30 minutes" check, automatic capture of authorized payments, automatic refund of duplicate payments or sold-out pieces
-(logged in `payment_issues`), and a pending-payment record in the browser that is re-checked on the checkout and confirmation pages.
-
-1. **Razorpay:** create an account, then Dashboard -> API Keys -> generate **test** keys (`rzp_test_...`).
-2. **Database:** Supabase dashboard -> SQL Editor -> run `supabase/migrations/001_razorpay_orders.sql`, then `002_payment_safety.sql`. This creates `catalog`, `coupons`, `orders`
-   and seeds the catalog from `products.js`. **The server charges the prices in `catalog`**, so update that table whenever you change a price,
-   discount or stock, and add your coupons to `coupons`.
-3. **Secrets + deploy** (needs the [Supabase CLI](https://supabase.com/docs/guides/cli), project ref `tqhgxxqmzkxeyvzjljep`):
-   ```powershell
-   copy supabase\.env.example supabase\.env      # fill in the values
-   supabase login
-   supabase link --project-ref tqhgxxqmzkxeyvzjljep
-   supabase secrets set --env-file supabase/.env
-   supabase functions deploy create-razorpay-order
-   supabase functions deploy verify-razorpay-payment
-   supabase functions deploy order-status
-   supabase functions deploy razorpay-webhook
-   ```
-4. **Webhook:** Razorpay Dashboard -> Settings -> Webhooks -> Add: URL `https://tqhgxxqmzkxeyvzjljep.supabase.co/functions/v1/razorpay-webhook`,
-   secret = `RAZORPAY_WEBHOOK_SECRET`, events `payment.captured` and `order.paid` (add `payment.authorized` if your account uses manual capture).
-5. **Storefront:** put your Key ID in `assets/js/config/razorpay.js` (Key ID only, never the secret).
-6. **Test:** pay with Razorpay's test UPI id `success@razorpay` or test card `4111 1111 1111 1111` (any future expiry, any CVV). Check `orders` shows `paid`, and look at `payment_issues` for anything that needs you (it should stay empty).
-7. **Go live:** after Razorpay KYC approval, switch to `rzp_live_...` in both `supabase/.env` (re-run `secrets set`) and `razorpay.js`, and recreate the live webhook.
-
-Cash on Delivery still saves the order in the visitor's browser only. The admin panel's orders view is also browser-local, so paid orders
-are visible in the Supabase `orders` table (Table Editor) until the admin is moved to a backend; "Auto Sync Razorpay" there is still a stub.
 
 ## SEO setup (what is in place)
 | Item | Where |
@@ -142,3 +108,21 @@ py tools/site_tools.py sitemap                               # after adding sare
 ```
 After editing any CSS/JS file, run `py tools/site_tools.py version 2` (any new value) so visitors get the new file despite the 1-year cache.
 `noindex` pages: cart, checkout, wishlist, order-confirmation, admin, 404.
+
+## Catalogue & categories (from the client's Excel sheet)
+
+The saree catalogue and every filter are generated from `tools/source/Details_for_website.xlsx` (sheets *Inventory* and *Categories*):
+
+```
+pip install openpyxl
+py tools/build_catalog.py                 # rebuilds products.js, taxonomy.js, the Collections page and docs/catalog-report.md
+py tools/build_catalog.py --hide-unpriced # same, but hides sarees that have no Selling Price
+py tools/site_tools.py sitemap            # refresh sitemap.xml afterwards
+```
+
+- **Filters** (each its own section on the shop page; masters open as dropdowns): *Collection* (the 8 Vastrika collections), *Occasion Wear* (Daily / Office / Festive / Wedding / Premium Heritage → their types), *Fabric* (Cotton → Linen Cotton, Muga Cotton, Mull Cotton, Khadi Cotton …; Silk → Pure Silk, Soft Silk, Kora Silk …), *Colour*, *Shop by State*, plus price and sort. The groupings and spelling clean-up are the tables at the top of `tools/build_catalog.py`.
+- **Sample cards:** every category has a placeholder card (`window.SAMPLE_CARDS`). Control with `sampleCards` in `assets/js/data/site.js` (`selected` / `empty` / `off`).
+- **Occasion** = the eight Vastrika collections on the Categories sheet. **Colour** = the client's colour list. **Shop by State** = the “Pride of …” categories. **Price** bands are in the same script.
+- Sarees with no *Selling Price* show **Price on request** with a WhatsApp enquiry button and cannot be added to the bag. Sold sarees are hidden.
+- Photos: save each as `assets/img/products/<SKU>.jpg` (e.g. `FW-KOSIL-ORN-197.jpg`).
+- `docs/catalog-report.md` lists counts per category and every data problem to confirm with the client.

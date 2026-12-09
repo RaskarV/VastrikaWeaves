@@ -19,8 +19,18 @@
     const d = Math.min(90, Math.max(0, Number(s.discount) || 0));
     return { ...s, mrp: s.price, price: d ? Math.round(s.price * (1 - d / 100)) : s.price };
   });
+  // Sample (placeholder) cards, one per category — see SITE.sampleCards. Never sellable and never on a product page.
+  VW.SAMPLES = (window.SAMPLE_CARDS || []).slice();
   VW.inStock = s => s && (s.stock === null || s.stock === undefined || Number(s.stock) > 0);
   VW.byId = id => VW.SAREES.find(s => s.id === id);
+  // Sarees without a price in the sheet are shown as "Price on request" and sold by enquiry, never added to the bag.
+  VW.hasPrice = s => !!s && s.price !== null && s.price !== undefined && Number(s.price) > 0;
+  VW.priceText = s => (VW.hasPrice(s) ? VW.formatINR(s.price) : 'Price on request');
+  VW.enquiryURL = s => {
+    const num = String(((window.SITE || {}).contact || {}).whatsapp || '').replace(/\D/g, '');
+    const msg = `Hi Vastrika Weaves, I'd like to know the price and availability of ${s.name} (SKU ${s.sku || s.id}).`;
+    return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  };
   VW.formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
   VW.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -37,7 +47,7 @@
 
   // ---------- Wishlist + bag (bag keeps { id, qty } only so catalog edits always apply) ----------
   let wishlist = new Set(VW.store.get('vw-wishlist', []).filter(VW.byId));
-  let bag = VW.store.get('vw-bag', []).filter(i => VW.byId(i.id) && i.qty > 0);
+  let bag = VW.store.get('vw-bag', []).filter(i => VW.byId(i.id) && VW.hasPrice(VW.byId(i.id)) && i.qty > 0);
 
   VW.wishlist = { has: id => wishlist.has(id), ids: () => [...wishlist], size: () => wishlist.size };
   VW.bag = {
@@ -110,6 +120,7 @@
     const s = VW.byId(id);
     if (!s) return;
     if (!VW.inStock(s)) { VW.toast(`${s.name} is out of stock`); return; }
+    if (!VW.hasPrice(s)) { VW.toast('Price on request — please message us on WhatsApp'); return; }
     const found = bag.find(i => i.id === id);
     if (found) found.qty += qty; else bag.push({ id, qty });
     VW.store.set('vw-bag', bag);
@@ -168,7 +179,32 @@
   VW.imgSrc = s => { const i = (s.images && s.images[0]) || s.image; return /^(https?:|data:)/.test(i) ? i : VW.url(i); };
 
   // ---------- Product card (used by home, shop, wishlist, related items) ----------
+  VW.sampleCardHTML = s => {
+    const { esc } = VW;
+    const num = String(((window.SITE || {}).contact || {}).whatsapp || '').replace(/\D/g, '');
+    const msg = `Hi Vastrika Weaves, I'm interested in ${s.leaf} sarees (${s.kind}). Please let me know what is available.`;
+    const bg = s.colourHex ? `radial-gradient(circle at 30% 22%, ${s.colourHex}, #140A0C 78%)` : 'radial-gradient(circle at 30% 22%, #6B1426, #140A0C 75%)';
+    return `
+      <article class="vw-sample group flex h-full flex-col justify-between overflow-hidden rounded-md p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md" data-sample="${esc(s.id)}">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="vw-sample-art relative flex h-56 sm:h-72 w-full flex-col items-center justify-center gap-gutter-xs overflow-hidden rounded-sm text-center" style="background:${bg}" role="img" aria-label="Sample card for ${esc(s.leaf)} sarees">
+            <span class="absolute top-2 left-2 rounded-full border border-light-primary bg-light-surface-container-lowest/90 px-gutter-sm py-0.5 font-label text-label-sm text-light-primary">Sample card</span>
+            <span class="material-symbols-outlined text-light-primary" style="font-size:44px" aria-hidden="true">checkroom</span>
+            <span class="px-gutter-md font-display text-title-lg text-light-on-surface">${esc(s.leaf)}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">${esc(s.kind)}</span>
+          </div>
+          <header class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <h3 class="font-title text-label-lg sm:text-title-md text-light-on-surface">${esc(s.name)}</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${esc(s.subtitle)}</p>
+          </header>
+        </div>
+        <a href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-primary px-gutter-sm sm:px-gutter-md py-gutter-sm text-light-primary transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span><span class="font-label text-label-md sm:text-label-lg">Ask about this</span>
+        </a>
+      </article>`;
+  };
   VW.cardHTML = s => {
+    if (s && s.sample) return VW.sampleCardHTML(s);
     const { esc, formatINR } = VW;
     const wished = VW.wishlist.has(s.id);
     const href = VW.url('pages/product.html?id=' + s.id);
@@ -191,13 +227,16 @@
         </div>
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex flex-wrap items-center justify-between gap-x-gutter-sm">
-            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(s.price)}${s.mrp > s.price ? ` <s class="text-light-outline text-mono-sm">${formatINR(s.mrp)}</s>` : ''}</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${VW.hasPrice(s) ? formatINR(s.price) : '<span class="font-label text-label-md text-light-secondary">Price on request</span>'}${VW.hasPrice(s) && s.mrp > s.price ? ` <s class="text-light-outline text-mono-sm">${formatINR(s.mrp)}</s>` : ''}</span>
             ${VW.inStock(s) ? '<span class="font-label text-label-sm text-light-secondary">Ready to Ship</span>' : '<span class="font-label text-label-sm text-light-error">Out of stock</span>'}
           </div>
-          <button type="button" data-add="${s.id}" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-sm sm:px-gutter-md py-gutter-sm text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container hover:text-light-on-surface">
+          ${VW.hasPrice(s) ? `<button type="button" data-add="${s.id}" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-sm sm:px-gutter-md py-gutter-sm text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container hover:text-light-on-surface">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
             <span class="font-label text-label-md sm:text-label-lg">Add to Bag</span>
-          </button>
+          </button>` : `<a href="${esc(VW.enquiryURL(s))}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-primary px-gutter-sm sm:px-gutter-md py-gutter-sm text-light-primary transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-md sm:text-label-lg">Enquire</span>
+          </a>`}
         </div>
       </article>`;
   };

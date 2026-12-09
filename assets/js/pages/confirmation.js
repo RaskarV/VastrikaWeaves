@@ -7,13 +7,6 @@
   const order = VW.store.get('vw-orders', []).find(o => o.id === lastId);
   const root = $('#confirmation-root');
   if (!order) {
-    // Paid in another tab / app browser and never confirmed here? Ask the server before saying nothing was found.
-    const pend = VW.payments && VW.payments.pending.get();
-    if (pend) {
-      root.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant text-center">Checking your payment…</p>';
-      VW.payments.check(pend).then(res => { if (!VW.payments.complete(pend, res)) location.href = VW.url('pages/checkout.html'); }).catch(() => { location.href = VW.url('pages/checkout.html'); });
-      return;
-    }
     root.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant text-center">No recent order found in this browser.</p>
       <a href="${url('pages/shop.html')}" class="rounded-full bg-light-primary px-gutter-xl py-gutter-sm text-light-on-primary"><span class="font-label text-label-lg">Continue Shopping</span></a>`;
     return;
@@ -27,6 +20,6 @@
       <div class="flex justify-between border-t border-light-outline-variant pt-gutter-sm"><span class="font-title text-title-md">Total · ${esc(order.customer.payment)}</span><span class="font-mono text-mono-md text-light-primary tabular-nums">${formatINR(order.total)}</span></div>
       <p class="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs">Delivering to ${esc(order.customer.address)}, ${esc(order.customer.city)} ${esc(order.customer.pin)}</p>
     </div>
-    <p class="font-body text-body-sm text-light-on-surface-variant">${order.paymentStatus === 'paid' ? `Payment received${order.razorpayPaymentId ? ' · Ref ' + esc(order.razorpayPaymentId) : ''}. We will confirm dispatch details on WhatsApp.` : 'Please keep the amount ready for payment on delivery.'}</p>
+    <p class="font-body text-body-sm text-light-on-surface-variant"><span class="ph-text">[Payment confirmation + order email will be sent once the payment gateway is connected]</span></p>
     <a href="${url('pages/shop.html')}" class="rounded-full bg-light-primary px-gutter-xl py-gutter-sm text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Continue Shopping</span></a>`;
 })();

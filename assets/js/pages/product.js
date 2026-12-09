@@ -17,7 +17,7 @@
       <a href="${url('pages/shop.html')}" class="inline-flex rounded-full bg-light-primary px-gutter-lg py-gutter-sm text-light-on-primary"><span class="font-label text-label-md">Browse all sarees</span></a></div>`;
     return;
   }
-  document.title = `${s.name} — ${s.weave} Saree | Vastrika Weaves`;
+  document.title = `${s.name} — ${s.fabric || s.weave} Saree | Vastrika Weaves`;
 
   // ---------- SEO: per-saree description, canonical, Open Graph, Twitter and Product JSON-LD ----------
   (function seo() {
@@ -25,8 +25,8 @@
     const abs = p => (/^https?:/.test(p) ? p : base + '/' + String(p).replace(/^(\.\.\/|\.\/|\/)+/, ''));
     const pageUrl = `${base}/pages/product.html?id=${encodeURIComponent(s.id)}`;
     const clip = (t, n) => (t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
-    const title = `${s.name} — ${s.weave} Saree | Vastrika Weaves`;
-    const desc = clip(`${s.weave} saree: ${s.name} — ${s.subtitle}. ${s.description}`, 158);
+    const title = `${s.name} — ${s.fabric || s.weave} Saree | Vastrika Weaves`;
+    const desc = clip(`${s.fabric || s.weave} saree: ${s.name} — ${s.subtitle}. ${s.description}`, 158);
     const image = abs(VW.imgSrc(s));
     const put = (sel, make, attr, val) => {
       let el = document.head.querySelector(sel);
@@ -51,7 +51,9 @@
       description: s.description,
       image: images,
       sku: s.id,
-      category: `${s.weave} saree`,
+      category: `${s.fabricMaster || s.weave} saree`,
+      color: s.colourLabel || s.colour || undefined,
+      material: s.fabric || undefined,
       brand: { '@type': 'Brand', name: 'Vastrika Weaves' },
       offers: {
         '@type': 'Offer',
@@ -63,6 +65,7 @@
         seller: { '@type': 'Organization', name: 'Vastrika Weaves' },
       },
     };
+    if (!VW.hasPrice(s)) delete ld.offers;   // no price yet: valid Product without an Offer
     const crumbs = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -106,21 +109,26 @@
           <p class="font-body text-body-md text-light-on-surface-variant">${esc(s.subtitle)} · ${esc(s.weave)}</p>
         </div>
         <div class="flex items-baseline gap-gutter-md">
-          <span class="font-mono text-title-lg text-light-primary tabular-nums">${formatINR(s.price)}</span>
-          ${s.mrp > s.price ? `<s class="font-mono text-mono-sm text-light-outline">${formatINR(s.mrp)}</s>` : ''}
-          <span class="font-body text-body-sm text-light-on-surface-variant">Inclusive of taxes · Free shipping</span>
+          ${VW.hasPrice(s)
+            ? `<span class="font-mono text-title-lg text-light-primary tabular-nums">${formatINR(s.price)}</span>${s.mrp > s.price ? `<s class="font-mono text-mono-sm text-light-outline">${formatINR(s.mrp)}</s>` : ''}<span class="font-body text-body-sm text-light-on-surface-variant">Inclusive of taxes · Free shipping</span>`
+            : `<span class="font-title text-title-lg text-light-primary">Price on request</span><span class="font-body text-body-sm text-light-on-surface-variant">Message us for the price and availability</span>`}
         </div>
         ${!VW.inStock(s) ? `<p class="font-label text-label-md text-light-error">Out of stock</p>` : s.stock ? `<p class="font-label text-label-md text-light-error">Only ${s.stock} left</p>` : ''}
         <p class="font-body text-body-md text-light-on-surface-variant">${esc(s.description)}</p>
+        ${(s.features || []).length ? `<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-md gap-y-gutter-xs font-body text-body-sm text-light-on-surface">${s.features.map(f => `<li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
         <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">straighten</span>${esc(s.length)}</li>
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">content_cut</span>Free fall &amp; pico, ready to drape</li>
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">local_shipping</span>Ships in 2–3 days · Free delivery</li>
         </ul>
         <div class="flex items-center gap-gutter-sm pt-gutter-sm">
-          <button type="button" data-add="${s.id}" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-md text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface">
+          ${VW.hasPrice(s)
+            ? `<button type="button" data-add="${s.id}" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-md text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span><span class="font-label text-label-lg">Add to Bag</span>
-          </button>
+          </button>`
+            : `<a href="${esc(VW.enquiryURL(s))}" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-md text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span><span class="font-label text-label-lg">Enquire on WhatsApp</span>
+          </a>`}
           <button type="button" data-wish="${s.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Save to'} wishlist" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-light-outline-variant text-light-primary hover:border-brand-gold">
             <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' ${wished ? 1 : 0};" aria-hidden="true">favorite</span>
           </button>
@@ -138,8 +146,13 @@
 
         <dl class="border-t border-light-outline-variant">
           ${spec('Weave', s.weave)}
-          ${spec('Occasion', s.occasion)}
           ${spec('Fabric', s.fabric, isPh(s.fabric))}
+          ${s.fabricMaster ? spec('Category', `${s.fabricMaster} › ${s.fabricSub}`) : ''}
+          ${s.colourLabel ? spec('Colour', s.colourLabel) : ''}
+          ${(s.occasions || []).length ? spec('Occasion', s.occasions.join(', ')) : spec('Occasion', s.occasion)}
+          ${s.state ? spec('Origin', `Pride of ${s.state} · ${s.craft}`) : ''}
+          ${s.madeBy ? spec('Made', s.madeBy) : ''}
+          ${s.contrastBorder ? spec('Border', 'Contrast border') : ''}
           ${spec('Dimensions', s.length)}
           ${spec('Care', s.care)}
           ${spec('SKU', s.sku, isPh(s.sku))}
@@ -168,7 +181,7 @@
     <section class="mt-gutter-xl lg:mt-section">
       <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface mb-gutter-lg">You may also love</h2>
       <div class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-sm sm:gap-gutter-md lg:gap-gutter-lg">
-        ${VW.SAREES.filter(o => o.id !== s.id).sort((a, b) => (b.weave === s.weave) - (a.weave === s.weave) || (b.occasion === s.occasion) - (a.occasion === s.occasion)).slice(0, 4).map(VW.cardHTML).join('')}
+        ${VW.SAREES.filter(o => o.id !== s.id).sort((a, b) => (b.fabricSub === s.fabricSub) - (a.fabricSub === s.fabricSub) || (b.fabricMaster === s.fabricMaster) - (a.fabricMaster === s.fabricMaster) || (b.occasion === s.occasion) - (a.occasion === s.occasion)).slice(0, 4).map(VW.cardHTML).join('')}
       </div>
     </section>`;
 
