@@ -89,8 +89,8 @@
             ${socialHTML()}
           </div>
           <div class="col-span-1 lg:col-span-2 flex flex-col gap-gutter-sm">
-            <h3 class="font-label text-label-lg text-light-on-surface">Shop Weaves</h3>
-            ${SITE.weaves.map(w => `<a href="${url('pages/shop.html?weave=' + w)}" class="${a}">${w}</a>`).join('')}
+            <h3 class="font-label text-label-lg text-light-on-surface">Shop by Fabric</h3>
+            ${SITE.weaves.map(w => `<a href="${url('pages/shop.html?fabric=' + encodeURIComponent(w))}" class="${a}">${w}</a>`).join('')}
             <a href="${url('pages/collections.html')}" class="${a}">All Collections</a>
           </div>
           <div class="col-span-1 lg:col-span-2 flex flex-col gap-gutter-sm">
@@ -201,9 +201,9 @@
         <img src="${esc(VW.imgSrc(s))}" alt="${esc(s.name)}" class="img-fallback h-20 w-16 rounded-sm object-cover">
         <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
           <a href="${url('pages/product.html?id=' + s.id)}" class="font-title text-title-md text-light-on-surface hover:text-light-primary">${esc(s.name)}</a>
-          <span class="font-mono text-mono-sm text-light-primary tabular-nums">${formatINR(s.price)}</span>
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums">${VW.priceText(s)}</span>
           <div class="flex items-center gap-gutter-sm pt-gutter-xs">
-            <button type="button" data-add="${s.id}" class="rounded-full bg-light-primary px-gutter-md py-1 text-light-on-primary font-label text-label-md">Add to Bag</button>
+            ${VW.hasPrice(s) ? `<button type="button" data-add="${s.id}" class="rounded-full bg-light-primary px-gutter-md py-1 text-light-on-primary font-label text-label-md">Add to Bag</button>` : `<a href="${VW.esc(VW.enquiryURL(s))}" target="_blank" rel="noopener" class="rounded-full border border-light-primary px-gutter-md py-1 text-light-primary font-label text-label-md">Enquire</a>`}
             <button type="button" data-wish="${s.id}" class="font-label text-label-md text-light-on-surface-variant underline hover:text-light-primary">Remove</button>
           </div>
         </div>

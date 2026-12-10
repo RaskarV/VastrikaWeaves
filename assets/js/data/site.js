@@ -27,11 +27,16 @@ window.SITE = {
   // Header / footer navigation. `href` is relative to the site root.
   nav: [
     { label: 'Collections', href: 'pages/collections.html', key: 'collections' },
-    { label: 'Silks', href: 'pages/shop.html?weave=Kanjivaram', key: 'silks' },
-    { label: 'Handloom', href: 'pages/shop.html?weave=Linen', key: 'handloom' },
+    { label: 'Silk', href: 'pages/shop.html?fabric=Silk', key: 'silks' },
+    { label: 'Cotton', href: 'pages/shop.html?fabric=Cotton', key: 'handloom' },
     { label: 'Weavers', href: 'pages/weavers.html', key: 'weavers' },
     { label: 'Our Story', href: 'pages/about.html', key: 'about' },
   ],
-  weaves: ['Banarasi', 'Kanjivaram', 'Chanderi', 'Organza', 'Linen'],
-  occasions: ['Wedding', 'Festive', 'Casual', 'Party','Office'],
+  // Category lists below mirror window.TAXONOMY (generated from the client's sheet by tools/build_catalog.py).
+  // Sample (placeholder) saree cards, one per category, for client review:
+  //   'selected' = also show a category's sample card after the real sarees when that exact category is ticked (always when it has no stock)
+  //   'empty'    = only when a category has no stock yet      'off' = never
+  sampleCards: 'selected',
+  weaves: ['Silk', 'Cotton', 'Silk Blend', 'Chanderi', 'Georgette & Chiffon', 'Satin & Synthetic'],   // fabric master categories
+  occasions: ['Everyday Wear', 'Office Edits', 'Wedding', 'Festive', 'Premium', 'Party', 'Heritage Handlooms', 'Bridal Couture'],
 };

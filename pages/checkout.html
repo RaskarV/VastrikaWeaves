@@ -67,10 +67,10 @@
               <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs">Payment</legend>
               <label class="pay-option"><input type="radio" name="payment" value="UPI" checked> UPI / Cards / Netbanking</label>
               <label class="pay-option"><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Secure payment by Razorpay — UPI, cards, netbanking and wallets. We never see your card or UPI details.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant"><span class="ph-text">[Online payments (Razorpay / UPI) will be connected before launch — for now orders are saved in this browser only]</span></p>
             </fieldset>
             <p id="checkout-error" class="hidden font-body text-body-sm text-light-error" role="alert"></p>
-            <button type="submit" class="w-full rounded-full bg-light-primary py-gutter-md text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Pay Now</span></button>
+            <button type="submit" class="w-full rounded-full bg-light-primary py-gutter-md text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Place Order</span></button>
           </form>
           <aside class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md lg:sticky lg:top-28">
             <h2 class="font-headline text-headline-md text-light-primary">Order Summary</h2>
@@ -86,12 +86,12 @@
   </div>
   <div id="site-overlays"></div>
 
+  <script defer src="../assets/js/data/taxonomy.js?v=5"></script>
+
   <script defer src="../assets/js/data/products.js?v=5"></script>
   <script defer src="../assets/js/data/site.js?v=5"></script>
   <script defer src="../assets/js/core/store.js?v=5"></script>
   <script defer src="../assets/js/components/layout.js?v=5"></script>
-  <script defer src="../assets/js/config/razorpay.js?v=5"></script>
-  <script defer src="../assets/js/core/payments.js?v=5"></script>
   <script defer src="../assets/js/pages/checkout.js?v=5"></script>
 </body>
 </html>

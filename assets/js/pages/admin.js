@@ -307,19 +307,19 @@
       const f = F.products, q = f.q.trim().toLowerCase();
       const all = DB.products();
       const list = all.filter(p => {
-        if (f.cat !== 'all' && p.occasion !== f.cat) return false;
+        if (f.cat !== 'all' && !(p.occasions || [p.occasion]).includes(f.cat)) return false;
         if (f.stock === 'hidden' ? p.active !== false : (f.stock !== 'all' && stockState(p) !== f.stock)) return false;
         if (f.tag === 'none' ? p.badge : (f.tag !== 'all' && p.badge !== f.tag)) return false;
-        return !q || [p.name, p.id, p.weave, p.subtitle].join(' ').toLowerCase().includes(q);
+        return !q || [p.name, p.id, p.weave, p.subtitle, p.fabric, p.fabricMaster, p.fabricSub, p.colour, p.state].join(' ').toLowerCase().includes(q);
       });
       const n = $('#pcount'); if (n) n.textContent = list.length;
       if (!list.length) return '<div class="empty">No products match your filters.</div>';
       return `<div class="tbl-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Discount</th><th>Stock</th><th>Status</th><th>Badge / New</th><th>Actions</th></tr></thead><tbody>${list.map((p, i) => {
         const thumb = (Array.isArray(p.images) && p.images[0]) || p.image;
-        const eff = p.discount ? Math.round(p.price * (1 - p.discount / 100)) : p.price;
-        return `<tr class="${i % 2 ? 'alt' : ''}"><td><div class="prod"><img src="${esc(imgUrl(thumb))}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"><div><b>${esc(p.name)}</b><small>${esc(p.id)} · ${esc(p.weave)}</small></div></div></td>
-          <td>${esc(p.occasion)}</td>
-          <td style="font-weight:600">${inr(eff)}${p.discount ? `<br><s class="muted small">${inr(p.price)}</s>` : ''}</td>
+        const eff = p.price != null && p.discount ? Math.round(p.price * (1 - p.discount / 100)) : p.price;
+        return `<tr class="${i % 2 ? 'alt' : ''}"><td><div class="prod"><img src="${esc(imgUrl(thumb))}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"><div><b>${esc(p.name)}</b><small>${esc(p.id)} · ${esc(p.fabricMaster ? p.fabricMaster + ' › ' + p.fabricSub : p.weave)}${p.colour ? ' · ' + esc(p.colour) : ''}</small></div></div></td>
+          <td>${esc((p.occasions || [p.occasion]).filter(Boolean).join(', '))}</td>
+          <td style="font-weight:600">${p.price == null ? '<span class="muted small">Price on request</span>' : inr(eff)}${p.price != null && p.discount ? `<br><s class="muted small">${inr(p.price)}</s>` : ''}</td>
           <td>${p.discount ? `<span class="chip info">${p.discount}% off</span>` : '–'}</td>
           <td><input class="inp stock-in" type="number" min="0" placeholder="∞" value="${p.stock ?? ''}" data-change="stock" data-id="${esc(p.id)}" title="Leave empty for untracked stock"></td>
           <td>${stockChip(p)}${p.active === false ? '<br><span class="chip gray" style="margin-top:4px">Hidden</span>' : ''}</td>
@@ -334,14 +334,21 @@
     const p = id ? all.find(x => x.id === id) : null;
     modalImages = p ? (Array.isArray(p.images) && p.images.length ? [...p.images] : [p.image].filter(Boolean)) : [];
     const cats = [...new Set([...(site().occasions || []), p && p.occasion].filter(Boolean))];
-    const weaves = [...new Set([...(site().weaves || []), p && p.weave].filter(Boolean))];
+    const TX = window.TAXONOMY || { fabric: [], colours: [], states: [], occasions: [] };
+    const fabKey = p && p.fabricMaster ? p.fabricMaster + '|' + p.fabricSub : '';
+    const stKey = p && p.state ? p.state + '|' + p.craft : '';
+    const wearSel = new Set(p ? (p.wear || []) : []);
+    const occSel = new Set(p ? (p.occasions || [p.occasion]).filter(Boolean) : []);
     openModal(`<form id="prod-form" data-id="${esc(id || '')}"><h2>${p ? 'Manage Product' : 'Add Product'}</h2>
       <div class="form-grid">
         <label class="fld full"><span>Product name *</span><input class="inp" name="name" required value="${esc(p && p.name)}"></label>
         <label class="fld full"><span>Subtitle</span><input class="inp" name="subtitle" placeholder="Pure Katan Silk · Gold Kadhua Zari" value="${esc(p && p.subtitle)}"></label>
-        <label class="fld"><span>Weave *</span><select class="sel" name="weave" required>${weaves.map(w => `<option ${p && p.weave === w ? 'selected' : ''}>${esc(w)}</option>`).join('')}</select></label>
-        <label class="fld"><span>Category / Occasion *</span><select class="sel" name="occasion" required>${cats.map(w => `<option ${p && p.occasion === w ? 'selected' : ''}>${esc(w)}</option>`).join('')}</select></label>
-        <label class="fld"><span>Price (₹) *</span><input class="inp" type="number" min="1" name="price" required value="${p ? p.price : ''}"></label>
+        <label class="fld"><span>Fabric category *</span><select class="sel" name="fabricKey" required>${TX.fabric.map(m => `<optgroup label="${esc(m.name)}">${m.subs.map(sb => `<option value="${esc(m.name + '|' + sb)}" ${fabKey === m.name + '|' + sb ? 'selected' : ''}>${esc(sb)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+        <label class="fld"><span>Colour *</span><select class="sel" name="colour" required>${TX.colours.map(c => `<option ${p && p.colour === c.name ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+        <label class="fld"><span>State / craft (optional)</span><select class="sel" name="stateKey"><option value="">— None —</option>${TX.states.map(st => `<optgroup label="${esc(st.label)}">${st.crafts.map(c => `<option value="${esc(st.name + '|' + c)}" ${stKey === st.name + '|' + c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+        <div class="fld full"><span>Occasion wear (optional — pick any that apply)</span><div style="display:flex;flex-wrap:wrap;gap:6px 16px">${(TX.wear || []).map(m => m.subs.map(sb => `<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" name="wear" value="${esc(m.name + '|' + sb)}" ${wearSel.has(m.name + '|' + sb) ? 'checked' : ''}>${esc(m.name)} › ${esc(sb)}</label>`).join('')).join('')}</div></div>
+        <div class="fld full"><span>Occasion collections * (pick one or more)</span><div style="display:flex;flex-wrap:wrap;gap:6px 16px">${TX.occasions.map(o => `<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" name="occ" value="${esc(o.name)}" ${occSel.has(o.name) ? 'checked' : ''}>${esc(o.name)}</label>`).join('')}</div></div>
+        <label class="fld"><span>Price (₹) — blank = “Price on request”</span><input class="inp" type="number" min="1" name="price" value="${p && p.price != null ? p.price : ''}"></label>
         <label class="fld"><span>Discount (%)</span><input class="inp" type="number" min="0" max="90" name="discount" value="${p && p.discount ? p.discount : ''}" placeholder="0"></label>
         <label class="fld"><span>Stock (blank = untracked)</span><input class="inp" type="number" min="0" name="stock" value="${p && p.stock != null ? p.stock : ''}"></label>
         <label class="fld"><span>Badge</span><select class="sel" name="badge"><option value="">No Tag</option>${[...new Set([...BADGES, p && p.badge].filter(Boolean))].map(b => `<option ${p && p.badge === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label>
@@ -374,6 +381,11 @@
   }
   function saveProductForm(form) {
     const f = Object.fromEntries(new FormData(form)); const id = form.dataset.id;
+    const occs = [...form.querySelectorAll('input[name="occ"]:checked')].map(i => i.value);
+    const wears = [...form.querySelectorAll('input[name="wear"]:checked')].map(i => i.value);
+    if (!occs.length) { toast('Pick at least one occasion collection'); return; }
+    const [fMaster, fSub] = String(f.fabricKey || '').split('|');
+    const [stName, stCraft] = String(f.stateKey || '').split('|');
     const all = DB.products();
     let p = id ? all.find(x => x.id === id) : null;
     const isNew = !p;
@@ -383,8 +395,10 @@
       all.push(p);
     }
     Object.assign(p, {
-      name: f.name.trim(), subtitle: f.subtitle.trim(), weave: f.weave, occasion: f.occasion, description: f.description.trim(),
-      price: Math.round(Number(f.price)), discount: Number(f.discount) || 0, badge: f.badge,
+      name: f.name.trim(), subtitle: f.subtitle.trim(), description: f.description.trim(),
+      fabricMaster: fMaster, fabricSub: fSub, colour: f.colour, colourLabel: f.colour,
+      occasions: occs, occasion: occs[0], wear: wears, state: stName || null, craft: stCraft || null, weave: stCraft || fSub,
+      price: f.price === '' ? null : Math.round(Number(f.price)), discount: Number(f.discount) || 0, badge: f.badge,
       stock: f.stock === '' ? null : Math.max(0, parseInt(f.stock, 10)),
       sku: f.sku.trim() || '[Add SKU]', fabric: f.fabric.trim() || '[Add fabric composition]', active: !!f.active,
       images: [...modalImages], image: modalImages[0] || p.image || `assets/img/products/${p.id}.jpg`,
