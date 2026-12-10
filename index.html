@@ -36,6 +36,15 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.vastrikaweaves.com/#organization","name":"Vastrika Weaves","url":"https://www.vastrikaweaves.com/","logo":{"@type":"ImageObject","url":"https://www.vastrikaweaves.com/assets/img/logo.png","width":796,"height":797},"description":"Curated Indian handloom and silk sarees sourced directly from master weavers.","slogan":"Weaving India Together"},{"@type":"WebSite","@id":"https://www.vastrikaweaves.com/#website","url":"https://www.vastrikaweaves.com/","name":"Vastrika Weaves","inLanguage":"en-IN","publisher":{"@id":"https://www.vastrikaweaves.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.vastrikaweaves.com/pages/shop.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://www.vastrikaweaves.com/#webpage","url":"https://www.vastrikaweaves.com/","name":"Handloom Silk Sarees Online in India | Vastrika Weaves","description":"Shop handloom silk sarees online: Kanjivaram, Banarasi, Chanderi, organza and linen drapes sourced directly from master weavers across India. Free shipping.","isPartOf":{"@id":"https://www.vastrikaweaves.com/#website"},"about":{"@id":"https://www.vastrikaweaves.com/#organization"},"primaryImageOfPage":"https://www.vastrikaweaves.com/assets/img/og-default.jpg"}]}</script>
   <script defer src="https://cdn.tailwindcss.com/3.4.17?plugins=forms"></script>
   <script defer src="assets/js/config/tailwind.config.js?v=5"></script>
+  <style>
+    .vw-hero-slider{position:relative;overflow:hidden}
+    .vw-hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-in-out}
+    .vw-hero-slide.is-active{opacity:1}
+    .vw-hero-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:2}
+    .vw-hero-dots span{width:8px;height:8px;border-radius:9999px;background:rgba(255,255,255,.55);transition:background .4s,width .4s}
+    .vw-hero-dots span.is-active{width:22px;background:#C9A24A}
+    @media (prefers-reduced-motion:reduce){.vw-hero-slide{transition:none}}
+  </style>
 </head>
 <body class="bg-ivory-ground text-light-on-surface font-body antialiased" data-root="" data-nav="home">
   <div class="min-h-screen flex flex-col">
@@ -46,10 +55,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
           <div class="lg:col-span-6 lg:order-2">
             <div class="relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
-              <img src="assets/img/hero/hero-main.jpg" fetchpriority="high" alt="Woman draped in a deep maroon and antique gold Kanjivaram silk saree in a sunlit sandstone courtyard" class="img-fallback w-full h-[380px] sm:h-[480px] lg:h-[560px] object-cover rounded-md">
-              <div class="mt-gutter-sm flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs">
-                <span class="font-label text-label-md text-light-on-surface">Featured: Royal Maroon Korvai Kanjivaram</span>
-                <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">₹24,500</span>
+              <div class="vw-hero-slider img-fallback relative w-full h-[380px] sm:h-[480px] lg:h-[560px] overflow-hidden rounded-md" data-hero-slider aria-roledescription="carousel" aria-label="Featured sarees">
+                <img src="assets/img/hero/hero-heritage-kanjivaram.jpg" fetchpriority="high" alt="Woman in a maroon and gold Kanjivaram silk saree seated by a temple lamp" class="vw-hero-slide is-active" style="object-position:50% 30%">
+                <img src="assets/img/hero/hero-royal-maroon-portrait.jpg" loading="lazy" alt="Woman in a royal maroon silk saree with a wide gold zari pallu beside a carved stone pillar" class="vw-hero-slide" style="object-position:40% 30%">
+                <img src="assets/img/hero/hero-royal-blue-silk.jpg" loading="lazy" alt="Woman in a royal blue silk saree with gold motifs and zari pallu in a palace hall" class="vw-hero-slide" style="object-position:30% 25%">
+                <div class="vw-hero-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
               </div>
             </div>
           </div>
@@ -84,7 +94,7 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-sm sm:gap-gutter-md lg:gap-gutter-lg">
             <a href="pages/shop.html?occasion=Wedding" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
               <div class="overflow-hidden rounded-sm bg-light-surface-container">
-                <img src="assets/img/occasions/bridal.jpg" alt="Crimson Banarasi bridal silk saree with gold zari" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                <img src="assets/img/occasions/bridal-radiant-maroon.jpg" alt="Bride in a radiant maroon silk saree with gold jewellery" style="object-position:50% 25%" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Wedding</h3>
@@ -93,7 +103,7 @@
             </a>
             <a href="pages/shop.html?occasion=Festive" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
               <div class="overflow-hidden rounded-sm bg-light-surface-container">
-                <img src="assets/img/occasions/festive.jpg" alt="Luminous mustard gold and emerald Chanderi festive saree" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                <img src="assets/img/occasions/festive-black-gold.jpg" alt="Woman in a festive black and gold silk saree" style="object-position:50% 25%" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Festive</h3>
@@ -102,7 +112,7 @@
             </a>
             <a href="pages/shop.html?occasion=Heritage+Handlooms" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
               <div class="overflow-hidden rounded-sm bg-light-surface-container">
-                <img src="assets/img/occasions/handloom.jpg" alt="Stacked handloom tussar and linen sarees in earthy tones" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                <img src="assets/img/occasions/handloom-royal-blue.jpg" alt="Woman in a royal blue handloom saree" style="object-position:50% 25%" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Heritage Handlooms</h3>
@@ -111,7 +121,7 @@
             </a>
             <a href="pages/shop.html?occasion=Party" class="group flex h-full flex-col overflow-hidden rounded-md border border-light-outline-variant bg-ivory-ground p-gutter-sm sm:p-gutter-md gap-gutter-sm sm:gap-gutter-md transition-colors duration-state-change hover:border-brand-gold">
               <div class="overflow-hidden rounded-sm bg-light-surface-container">
-                <img src="assets/img/occasions/contemporary.jpg" alt="Pastel blush handpainted floral organza saree" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                <img src="assets/img/occasions/contemporary-black-stripe.jpg" alt="Woman in a contemporary black saree with gold stripes and tassels" style="object-position:40% 20%" loading="lazy" class="img-fallback h-40 sm:h-56 lg:h-64 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-title text-title-md sm:text-title-lg text-light-on-surface group-hover:text-light-primary">Party</h3>
@@ -151,7 +161,16 @@
       <section id="craft-story" class="border-t border-light-outline-variant bg-brand-maroon text-light-on-surface py-gutter-xl lg:py-section scroll-mt-24">
         <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">
           <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg lg:gap-gutter-xl">
-            <div class="lg:col-span-6"><img src="assets/img/about/loom-hands.jpg" alt="Master Indian handloom weaver hands working golden zari threads on a wooden loom" loading="lazy" class="img-fallback w-full h-60 sm:h-80 object-cover rounded-lg border border-brand-gold"></div>
+            <div class="lg:col-span-6">
+              <div class="vw-hero-slider img-fallback w-full h-60 sm:h-80 rounded-lg border border-brand-gold" data-hero-slider aria-roledescription="carousel" aria-label="Weaving heritage">
+                <img src="assets/img/heritage/heritage-ivory-temple.jpg" alt="Woman in an ivory and gold silk saree seated in a temple hall" loading="lazy" class="vw-hero-slide is-active" style="object-position:35% 30%">
+                <img src="assets/img/heritage/heritage-loom-zari-border.jpg" alt="Weaver hands working a gold zari border on a maroon silk saree" loading="lazy" class="vw-hero-slide" style="object-position:50% 50%">
+                <img src="assets/img/heritage/heritage-colour-warp.jpg" alt="Weaver hands guiding bright coloured silk warp threads on a handloom" loading="lazy" class="vw-hero-slide" style="object-position:50% 40%">
+                <img src="assets/img/heritage/heritage-brocade-loom.jpg" alt="Gold brocade silk taking shape on a wooden pit loom" loading="lazy" class="vw-hero-slide" style="object-position:50% 50%">
+                <img src="assets/img/heritage/heritage-master-weaver.jpg" alt="Master weaver at his loom with a red and gold silk saree and thread spools" loading="lazy" class="vw-hero-slide" style="object-position:50% 35%">
+                <div class="vw-hero-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
             <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md lg:pl-gutter-lg">
               <span class="font-label text-label-md text-brand-gold uppercase tracking-wider">Weaving India Together</span>
               <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">Six Yards of Living Heritage</h2>
@@ -161,7 +180,7 @@
                 <div class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-brand-gold" aria-hidden="true">eco</span><span class="font-label text-label-lg text-light-on-surface">Natural &amp; Azo-Free Dyes</span></div>
               </div>
               <div class="flex flex-wrap gap-gutter-md pt-gutter-sm">
-                <a href="pages/weavers.html" class="inline-flex items-center rounded-full bg-brand-gold px-gutter-xl py-gutter-sm text-light-primary hover:opacity-90"><span class="font-label text-label-lg">Meet the Weavers</span></a>
+                <a href="pages/weavers.html" class="inline-flex items-center rounded-full bg-brand-gold px-gutter-xl py-gutter-sm text-light-on-primary hover:opacity-90"><span class="font-label text-label-lg">Meet the Weavers</span></a>
                 <a href="pages/about.html" class="inline-flex items-center rounded-full border border-brand-gold px-gutter-xl py-gutter-sm text-light-on-surface hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Our Story</span></a>
               </div>
             </div>
@@ -177,18 +196,18 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg">
           <figure class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
             <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">format_quote</span>
-            <blockquote class="font-body text-body-md text-light-on-surface-variant"><span class="ph-text">[Add a real customer review]</span></blockquote>
-            <figcaption class="font-label text-label-md text-light-on-surface"><span class="ph-text">[Customer name, city]</span></figcaption>
+            <blockquote class="font-body text-body-md text-light-on-surface-variant">We are extremely happy with our purchase from Vastrika Weaves! The saree collection is beautiful, the quality is amazing, and the overall experience was wonderful. Truly loved shopping with you! Highly recommended.</blockquote>
+            <figcaption class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-on-surface">Nikita Pawar</span><span class="font-body text-body-sm text-light-on-surface-variant">Prof. Makeup Artist</span></figcaption>
           </figure>
           <figure class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
             <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">format_quote</span>
-            <blockquote class="font-body text-body-md text-light-on-surface-variant"><span class="ph-text">[Add a real customer review]</span></blockquote>
-            <figcaption class="font-label text-label-md text-light-on-surface"><span class="ph-text">[Customer name, city]</span></figcaption>
+            <blockquote class="font-body text-body-md text-light-on-surface-variant">The saree is beautiful, with elegant designs, rich colours, and excellent fabric quality. The intricate weaving and attention to detail truly reflect the beauty of Indian craftsmanship. The overall experience was wonderful, and the collection perfectly blends traditional elegance with modern style. Highly recommended!</blockquote>
+            <figcaption class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-on-surface">Mohini Gaikwad</span></figcaption>
           </figure>
           <figure class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
             <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">format_quote</span>
-            <blockquote class="font-body text-body-md text-light-on-surface-variant"><span class="ph-text">[Add a real customer review]</span></blockquote>
-            <figcaption class="font-label text-label-md text-light-on-surface"><span class="ph-text">[Customer name, city]</span></figcaption>
+            <blockquote class="font-body text-body-md text-light-on-surface-variant">Beautiful saree collection with amazing quality and elegant designs. Loved the fabric, finishing, and overall experience. Highly recommended! ❤️</blockquote>
+            <figcaption class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-on-surface">Rama Sawardekar</span></figcaption>
           </figure>
         </div>
       </section>
@@ -224,7 +243,7 @@
   <script defer src="assets/js/core/store.js?v=5"></script>
   <script defer src="assets/js/components/layout.js?v=5"></script>
   <script defer src="assets/js/components/catalog.js?v=5"></script>
-  <script defer src="assets/js/pages/home.js?v=5"></script>
+  <script defer src="assets/js/pages/home.js?v=7"></script>
   <script src="/assets/js/vendor/supabase.js" defer></script>
   <script src="/assets/js/config/supabase-client.js" defer></script>
 </body>
