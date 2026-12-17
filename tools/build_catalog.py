@@ -58,6 +58,7 @@ FABRIC_MAP = {
     'khadi tussar silk': ('Silk', 'Khadi Silk'), 'chinia silk': ('Silk', 'Other Silk'),
     'silk': ('Silk', 'Other Silk'),   # generic "Silk": NOT labelled Pure Silk (purity claims need proof)
     'silk cotton': ('Silk Blend', 'Silk Cotton'), 'premium silk cotton': ('Silk Blend', 'Silk Cotton'),
+    'satin': ('Satin & Synthetic', 'Satin'), 'modal satin': ('Satin & Synthetic', 'Satin'),
     'cotton silk': ('Silk Blend', 'Silk Cotton'), 'half silk': ('Silk Blend', 'Silk Cotton'),
     'chanderi cotton': ('Chanderi', 'Chanderi Cotton'), 'chanderi': ('Chanderi', 'Chanderi'),
     'georgette': ('Georgette & Chiffon', 'Georgette'), 'viscose georgette': ('Georgette & Chiffon', 'Georgette'),
