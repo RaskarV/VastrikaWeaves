@@ -118,7 +118,7 @@
         ${(s.features || []).length ? `<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-md gap-y-gutter-xs font-body text-body-sm text-light-on-surface">${s.features.map(f => `<li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check</span><span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
         <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">straighten</span>${esc(s.length)}</li>
-          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">content_cut</span>Free fall &amp; pico, ready to drape</li>
+          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">content_cut</span>Fall &amp; pico on request, charged extra</li>
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">local_shipping</span>Ships in 2–3 days · Free delivery</li>
         </ul>
         <div class="flex items-center gap-gutter-sm pt-gutter-sm">
