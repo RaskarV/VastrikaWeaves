@@ -110,7 +110,7 @@
         </div>
         <div class="flex items-baseline gap-gutter-md">
           ${VW.hasPrice(s)
-            ? `<span class="font-mono text-title-lg text-light-primary tabular-nums">${formatINR(s.price)}</span>${s.mrp > s.price ? `<s class="font-mono text-mono-sm text-light-outline">${formatINR(s.mrp)}</s>` : ''}<span class="font-body text-body-sm text-light-on-surface-variant">Inclusive of taxes · Free shipping</span>`
+            ? `<span class="font-mono text-title-lg text-light-primary tabular-nums">${formatINR(s.price)}</span>${s.mrp > s.price ? `<s class="font-mono text-mono-sm text-light-outline">${formatINR(s.mrp)}</s>` : ''}<span class="font-body text-body-sm text-light-on-surface-variant">Inclusive of taxes · Free delivery above ₹2,999</span>`
             : `<span class="font-title text-title-lg text-light-primary">Price on request</span><span class="font-body text-body-sm text-light-on-surface-variant">Message us for the price and availability</span>`}
         </div>
         ${!VW.inStock(s) ? `<p class="font-label text-label-md text-light-error">Out of stock</p>` : s.stock ? `<p class="font-label text-label-md text-light-error">Only ${s.stock} left</p>` : ''}
@@ -119,7 +119,7 @@
         <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">straighten</span>${esc(s.length)}</li>
           <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">content_cut</span>Fall &amp; pico on request, charged extra</li>
-          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">local_shipping</span>Ships in 2–3 days · Free delivery</li>
+          <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">local_shipping</span>Ships in 2–3 days · Free delivery above ₹2,999</li>
         </ul>
         <div class="flex items-center gap-gutter-sm pt-gutter-sm">
           ${VW.hasPrice(s)
@@ -174,7 +174,7 @@
       <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
         <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">local_shipping</span>
         <h2 class="font-title text-title-lg text-light-on-surface">Shipping &amp; returns</h2>
-        <p class="font-body text-body-sm text-light-on-surface-variant">Free pan-India shipping in ${SITE.shipping.days}. Unworn sarees with tags can be returned within ${SITE.shipping.returnWindowDays} days. <a class="underline text-light-secondary" href="${url('pages/shipping-returns.html')}">Details</a></p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Free pan-India delivery on orders above ₹2,999 (₹100 below that), in ${SITE.shipping.days}. Unworn sarees with tags can be returned within ${SITE.shipping.returnWindowDays} days. <a class="underline text-light-secondary" href="${url('pages/shipping-returns.html')}">Details</a></p>
       </div>
     </div>
 

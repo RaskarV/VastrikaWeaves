@@ -80,8 +80,14 @@
     const subtotal = VW.bag.total();
     const code = VW.store.get('vw-coupon', '');
     const r = code ? VW.coupons.validate(code, subtotal) : { ok: false, discount: 0 };
-    return { subtotal, discount: r.ok ? r.discount : 0, code: r.ok ? r.coupon.code : '', total: subtotal - (r.ok ? r.discount : 0) };
+    const discount = r.ok ? r.discount : 0;
+    const shipping = VW.shippingFor(subtotal - discount);
+    return { subtotal, discount, shipping, code: r.ok ? r.coupon.code : '', total: subtotal - discount + shipping };
   };
+  // Delivery is free when the bill (after any coupon) is above SITE.shipping.freeAbove; otherwise a flat charge applies.
+  const shipCfg = () => ((window.SITE || {}).shipping || {});
+  VW.freeDeliveryAbove = () => Number(shipCfg().freeAbove ?? 2999);
+  VW.shippingFor = amount => (amount > 0 && amount <= VW.freeDeliveryAbove() ? Number(shipCfg().charge ?? 100) : 0);
 
   // Reduce tracked stock after an order (only sarees that have a numeric stock).
   VW.decrementStock = items => {

@@ -1,5 +1,6 @@
 // POST { items:[{id,qty}], couponCode?, customer:{...} }
 // -> { orderId, razorpayOrderId, amount (paise), currency, keyId, total, alreadyPaid? }
+// - total includes the delivery charge (see FREE_DELIVERY_ABOVE).
 // - Prices/discounts/stock/coupons come from the database, never from the browser.
 // - Retrying the same cart REUSES the same Razorpay order (Razorpay lets an order be paid only once).
 // - A paid order for the same cart in the last 30 minutes is returned as alreadyPaid instead of charging again.
@@ -9,6 +10,9 @@ import { keyId, reconcile, rz } from "../_shared/razorpay.ts";
 
 const REUSE_MINUTES = 20;
 const PAID_DEDUPE_MINUTES = 30;
+// Delivery: free when the bill (after coupon) is above FREE_DELIVERY_ABOVE, otherwise DELIVERY_CHARGE. Keep in step with assets/js/data/site.js.
+const FREE_DELIVERY_ABOVE = 2999;
+const DELIVERY_CHARGE = 100;
 
 async function sha256Hex(s: string) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -67,7 +71,8 @@ Deno.serve(async (req) => {
     discount = Math.min(subtotal, Math.round(cp.type === "percent" ? (subtotal * cp.value) / 100 : cp.value));
     couponCode = cp.code;
   }
-  const total = subtotal - discount;
+  const shipping = subtotal - discount <= FREE_DELIVERY_ABOVE ? DELIVERY_CHARGE : 0;
+  const total = subtotal - discount + shipping;
   if (total < 1) return json({ error: "Invalid order total." }, 400);
 
   // Same cart + same price + same buyer => same fingerprint.

@@ -14,8 +14,8 @@
     return `
     <div class="bg-brand-maroon text-light-on-surface px-gutter-md lg:px-gutter-xl py-gutter-sm text-center">
       <p class="font-label text-label-sm sm:text-label-md tracking-wide">
-        <span class="hidden sm:inline">Complimentary Pan-India Shipping · Silk Mark Certified Handlooms · Handpicked with Love</span>
-        <span class="sm:hidden">Free Pan-India Shipping · Silk Mark Certified</span>
+        <span class="hidden sm:inline">Free Delivery on Orders Above ₹2,999 · Silk Mark Certified Handlooms · Handpicked with Love</span>
+        <span class="sm:hidden">Free Delivery Above ₹2,999 · Silk Mark Certified</span>
       </p>
     </div>
     <header class="vw-header sticky top-0 z-30 px-gutter-sm lg:px-gutter-xl pt-gutter-sm lg:pt-gutter-md">
@@ -137,7 +137,7 @@
         </nav>
         <div class="mt-auto rounded-md bg-ivory-ground border border-light-outline-variant p-gutter-md">
           <p class="font-label text-label-md text-light-secondary uppercase tracking-wider">${SITE.tagline}</p>
-          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Free pan-India shipping on every saree.</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Free delivery on orders above ₹2,999.</p>
         </div>
       </div>
     </div>
@@ -150,7 +150,7 @@
         </div>
         <div id="bag-items" class="flex-1 overflow-y-auto py-gutter-md flex flex-col gap-gutter-md"></div>
         <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between"><span class="font-body text-body-sm text-light-on-surface-variant">Shipping</span><span class="font-body text-body-sm text-light-secondary">Free</span></div>
+          <div class="flex items-center justify-between"><span class="font-body text-body-sm text-light-on-surface-variant">Delivery</span><span id="bag-shipping" class="font-body text-body-sm text-light-secondary">Free</span></div>
           <div class="flex items-center justify-between"><span class="font-title text-title-md text-light-on-surface">Subtotal</span><span id="bag-subtotal" class="font-mono text-mono-md text-light-primary tabular-nums">₹0</span></div>
           <a id="checkout-btn" href="${url('pages/checkout.html')}" class="mt-gutter-xs w-full rounded-full bg-light-primary py-gutter-md text-center text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-lg">Proceed to Checkout</span></a>
           <a href="${url('pages/cart.html')}" class="w-full rounded-full border border-light-primary py-gutter-sm text-center text-light-primary hover:bg-light-surface-container-low"><span class="font-label text-label-md">View Full Bag</span></a>
@@ -217,6 +217,8 @@
     wc.classList.toggle('inline-flex', VW.wishlist.size() > 0);
     $('#bag-count').textContent = VW.bag.count();
     $('#bag-subtotal').textContent = formatINR(VW.bag.total());
+    const bt = VW.totals();
+    $('#bag-shipping').textContent = VW.bag.isEmpty() ? '—' : bt.shipping ? `${formatINR(bt.shipping)} (free above ${formatINR(VW.freeDeliveryAbove())})` : 'Free';
     const co = $('#checkout-btn');
     co.classList.toggle('pointer-events-none', VW.bag.isEmpty());
     co.classList.toggle('opacity-40', VW.bag.isEmpty());

@@ -23,7 +23,7 @@ window.SITE = {
     // youtube: '',
     // pinterest: '',
   },
-  shipping: { freeAbove: 5000, days: '3–7 working days', returnWindowDays: 7 },
+  shipping: { freeAbove: 2999, charge: 100, days: '3–7 working days', returnWindowDays: 7 },
   // Header / footer navigation. `href` is relative to the site root.
   nav: [
     { label: 'Collections', href: 'pages/collections.html', key: 'collections' },

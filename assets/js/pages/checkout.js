@@ -14,6 +14,7 @@
       </div>`).join('');
     const t = VW.totals();
     $('#checkout-total').textContent = formatINR(t.total);
+    $('#checkout-shipping').textContent = t.shipping ? formatINR(t.shipping) : 'Free';
     let d = $('#checkout-discount');
     if (!d) { d = document.createElement('div'); d.id = 'checkout-discount'; d.className = 'flex justify-between'; $('#checkout-summary').after(d); }
     d.innerHTML = t.discount ? `<span class="font-body text-body-sm text-light-on-surface-variant">Coupon ${esc(t.code)}</span><span class="font-mono text-mono-sm text-light-secondary">− ${formatINR(t.discount)}</span>` : '';
@@ -61,7 +62,7 @@
       placedAt: new Date().toISOString(),
       status: 'new',
       shiprocket: null,
-      couponCode: t.code, discount: t.discount, subtotal: t.subtotal,
+      couponCode: t.code, discount: t.discount, subtotal: t.subtotal, shipping: t.shipping,
       customer: data,
       items: VW.bag.items().map(i => ({ id: i.id, qty: i.qty, name: i.saree.name, price: i.saree.price })),
       total: t.total,

@@ -17,6 +17,8 @@
     <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Your order <span class="font-mono text-light-primary">#${esc(order.id)}</span> has been received. We'll confirm on ${esc(order.customer.phone)} shortly.</p>
     <div class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg text-left flex flex-col gap-gutter-sm">
       ${order.items.map(i => `<div class="flex justify-between gap-gutter-md"><span class="font-body text-body-sm">${esc(i.name)} × ${i.qty}</span><span class="font-mono text-mono-sm tabular-nums">${formatINR(i.price * i.qty)}</span></div>`).join('')}
+      ${order.discount ? `<div class="flex justify-between"><span class="font-body text-body-sm">Coupon ${esc(order.couponCode || '')}</span><span class="font-mono text-mono-sm tabular-nums">− ${formatINR(order.discount)}</span></div>` : ''}
+      <div class="flex justify-between"><span class="font-body text-body-sm">Delivery</span><span class="font-mono text-mono-sm tabular-nums">${order.shipping ? formatINR(order.shipping) : 'Free'}</span></div>
       <div class="flex justify-between border-t border-light-outline-variant pt-gutter-sm"><span class="font-title text-title-md">Total · ${esc(order.customer.payment)}</span><span class="font-mono text-mono-md text-light-primary tabular-nums">${formatINR(order.total)}</span></div>
       <p class="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs">Delivering to ${esc(order.customer.address)}, ${esc(order.customer.city)} ${esc(order.customer.pin)}</p>
     </div>

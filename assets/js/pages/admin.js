@@ -205,7 +205,7 @@
       <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>
       ${(o.items || []).map(i => `<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${inr(i.price)}</td><td>${inr(i.price * i.qty)}</td></tr>`).join('')}</tbody></table>
       ${o.discount ? `<div class="r"><span>Discount (${esc(o.couponCode)})</span><span>− ${inr(o.discount)}</span></div>` : ''}
-      <div class="r"><span>Shipping</span><span>Free</span></div>
+      <div class="r"><span>Delivery</span><span>${o.shipping ? inr(o.shipping) : 'Free'}</span></div>
       <div class="r" style="font-size:18px"><b>Total</b><b>${inr(o.total)}</b></div>
       <p class="m" style="margin-top:32px">Thank you for shopping with Vastrika Weaves.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
   }
